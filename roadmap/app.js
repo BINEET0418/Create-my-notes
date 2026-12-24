@@ -101,12 +101,17 @@ const course = () => weeks.flatMap((_,i)=>allTasks(i));
 const currentTasks = () => page==='practice'?practice:allTasks(selected);
 const duration = m => m<60 ? m+' min' : Math.floor(m/60)+' hr'+(m>=120?'s':'')+(m%60?' '+m%60+' min':'');
 function progress() {
- const list=course(), n=count(list);
+ const dailyView=page==='daily', unit=dailyView?' days':' tasks';
+ const list=dailyView?dailyDays:course(), n=count(list);
+ $('hero').querySelector('h1').textContent=dailyView?'Application Security':'Core assignments';
+ const stats=$('hero').querySelectorAll('.stats span');
+ stats[0].innerHTML=icon('calendar')+(dailyView?'24 weeks':'12 modules');
+ stats[1].innerHTML=icon('clock')+(dailyView?'7h 15m / week':'6h / module');
  $('progress').max=list.length;
  $('progress').value=n;
  $('percent').textContent=Math.floor(100*n/list.length)+'% complete';
- $('completed').textContent=n+' of '+list.length+' tasks';
- $('size').innerHTML=icon('checklist')+list.length+' tasks';
+ $('completed').textContent=n+' of '+list.length+unit;
+ $('size').innerHTML=icon('checklist')+list.length+unit;
 }
 function chooseWeek(i) {
  if(!weeks[i]) return;
@@ -116,13 +121,13 @@ function chooseWeek(i) {
  if($('content').getBoundingClientRect().top<0) $('content').scrollIntoView();
 }
 function sidebar() {
- let list='<aside class="panel left"><h2 class="flex">Weekly plan <span class="thin">'+weeks.filter((w,i)=>allTasks(i).every(done)).length+' / 12</span></h2>';
- let choices='<div class="weekSelect"><select aria-label="Choose week" id="weekMenu">';
+ let list='<aside class="panel left"><h2 class="flex">Core modules <span class="thin">'+weeks.filter((w,i)=>allTasks(i).every(done)).length+' / 12</span></h2>';
+ let choices='<div class="weekSelect"><select aria-label="Choose module" id="weekMenu">';
  weeks.forEach((week,i)=>{
   const tasks=allTasks(i), n=count(tasks), full=n===tasks.length;
   if(i%4===0) list+='<div class="phase">'+pad(1+i/4)+' · '+phases[i/4]+'</div>';
   list+='<button data-week="'+i+'" class="week '+(i===selected?'active':'')+'" '+(i===selected?'aria-current="step"':'')+'><span class="number '+(full?'full':n?'partial':'')+'">'+(full?icon('check'):pad(i+1))+'</span>'+names[i]+'<small>'+n+'/'+tasks.length+'</small></button>';
-  choices+='<option value="'+i+'" '+(i===selected?'selected':'')+'>Week '+pad(i+1)+' · '+names[i]+' ('+n+'/'+tasks.length+')</option>';
+  choices+='<option value="'+i+'" '+(i===selected?'selected':'')+'>Module '+pad(i+1)+' · '+names[i]+' ('+n+'/'+tasks.length+')</option>';
  });
  return list+'</aside>'+choices+'</select>'+icon('down')+'</div>';
 }
@@ -148,18 +153,18 @@ function checklist() {
 }
 function roadmap() {
  const week=weeks[selected],tasks=currentTasks(),n=count(tasks);
- let html='<div class="work">'+sidebar()+'<section class="details panel pad"><div class="head"><div><div class="caps">Week '+pad(selected+1)+' of 12</div><h2>'+week.title+'</h2><p>'+week.desc+'</p></div>';
- html+='<div class="flex arrows"><button aria-label="Previous week" class="iconBtn" data-week="'+(selected-1)+'" '+(selected===0?'disabled':'')+'>'+icon('left')+'</button><button aria-label="Next week" class="iconBtn" data-week="'+(selected+1)+'" '+(selected===11?'disabled':'')+'>'+icon('right')+'</button></div></div>';
- html+=checklist()+'<div class="goal flex">'+icon('flag')+'<div><strong>Weekly deliverable</strong><p>'+esc(week.goal)+'</p></div></div><div class="next flex"><span class="thin">'+n+' of '+tasks.length+' done · '+duration(tasks.reduce((a,t)=>a+t.min,0))+' planned</span>';
- html+=selected<11?'<button class="action" data-week="'+(selected+1)+'">Next week '+icon('arrow')+'</button>':'<a class="action" href="#career">Career kit '+icon('arrow')+'</a>';
- return html+'</div></section></div>';
+ let html='<div class="work">'+sidebar()+'<section class="details panel pad"><div class="head"><div><div class="caps">Module '+pad(selected+1)+' of 12</div><h2>'+week.title+'</h2><p>'+week.desc+'</p></div>';
+ html+='<div class="flex arrows"><button aria-label="Previous module" class="iconBtn" data-week="'+(selected-1)+'" '+(selected===0?'disabled':'')+'>'+icon('left')+'</button><button aria-label="Next module" class="iconBtn" data-week="'+(selected+1)+'" '+(selected===11?'disabled':'')+'>'+icon('right')+'</button></div></div>';
+ html+=checklist()+'<div class="goal flex">'+icon('flag')+'<div><strong>Module goal</strong><p>'+esc(week.goal)+'</p></div></div><div class="next flex"><span class="thin">'+n+' of '+tasks.length+' done · '+duration(tasks.reduce((a,t)=>a+t.min,0))+' planned</span>';
+ html+=selected<11?'<button class="action" data-week="'+(selected+1)+'">Next module '+icon('arrow')+'</button>':'<a class="action" href="#career">Career kit '+icon('arrow')+'</a>';
+ return '<p class="coreInfo">The 60 core tasks share notes and checkmarks with weeks 1–8 and 21–24 of the <a href="#daily">daily plan</a>. Add personal tasks here. They count only in this view.</p>'+html+'</div></section></div>';
 }
 function intro(label,title,description) {
  return '<div class="pageIntro"><div class="caps">'+label+'</div><h1>'+title+'</h1><p>'+description+'</p></div>';
 }
 function training() {
  return intro('Optional practice','Do I need to do CTFs?','No. For a first AppSec role, start with the security decisions and tests in your own project. Capture the flag (CTF) puzzles can help you practice under time limits. Try one hour every other weekend if you enjoy them.')+
- '<div class="panel pad" style="margin-top:18px"><h2>Practice log</h2><p class="cardText">Use the provided training environments and follow their rules. These activities are tracked separately from your 12-week plan.</p>'+checklist()+'</div><section class="panel pad" style="margin-top:18px"><h2>Learning resources</h2><div class="gridLinks">'+Object.keys(resources).map(ref).join('')+'</div></section>';
+ '<div class="panel pad" style="margin-top:18px"><h2>Practice log</h2><p class="cardText">Use the provided training environments and follow their rules. These activities are tracked separately from the 24-week course.</p>'+checklist()+'</div><section class="panel pad" style="margin-top:18px"><h2>Learning resources</h2><div class="gridLinks">'+Object.keys(resources).map(ref).join('')+'</div></section>';
 }
 
 const templates = [
@@ -202,12 +207,15 @@ function jobs() {
 }
 function render() {
  page=location.hash.slice(1);
- if(!['practice','career','jobs'].includes(page))page='roadmap';
+ if(!['roadmap','practice','career','jobs'].includes(page)){
+  page='daily';
+  selectDayFromURL();
+ }
  document.querySelectorAll('nav a').forEach(a=>{
   if(a.hash==='#'+page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
  });
- $('hero').hidden=page!=='roadmap';
- $('content').innerHTML=({roadmap,practice:training,career,jobs})[page]();
+ $('hero').hidden=page!=='roadmap'&&page!=='daily';
+ $('content').innerHTML=({daily,roadmap,practice:training,career,jobs})[page]();
  progress();
  statusText();
 }
@@ -254,7 +262,7 @@ function editForm(title,body,existing,onSave,onRemove) {
 }
 function editTask(id) {
  const v=get('extra',id)||{};
- editForm(id?'Edit task':'Add a task to week '+(selected+1),
+ editForm(id?'Edit task':'Add a task to module '+(selected+1),
   field('Task title','title',v.title,'text',true)+field('Instructions or goal','a',v.a,'area',false,2500)+
   '<label>Time in minutes<input type="number" name="min" min="1" max="1440" required value="'+(v.min||45)+'"></label>',id,
   x=>{set('extra',id||'x'+uid(),{week:selected,title:x.title,a:x.a,min:+x.min});filter='all';},
@@ -273,7 +281,7 @@ function toggle(id,source) {
  set('done',id,completed);
  if(expanded===id)expanded='';
  drawKeepingFocus(source,id);
- if(completed && currentTasks().every(done))toast(page==='practice'?'Practice log complete!':course().every(done)?'Roadmap complete! Review your portfolio and next steps.':'Week complete! Your progress is saved.');
+ if(completed && currentTasks().every(done))toast(page==='practice'?'Practice log complete!':course().every(done)?'Core tasks complete! Review your portfolio and next steps.':'Module complete! Your progress is saved.');
 }
 $('content').addEventListener('input',e=>{
  const el=e.target;
@@ -305,7 +313,11 @@ $('content').addEventListener('click',async e=>{
   $('draft-'+d.reset).value=value;
  }
 });
-window.addEventListener('hashchange',()=>{expanded='';filter='all';render();window.scrollTo(0,0);});
+window.addEventListener('hashchange',()=>{
+ expanded='';filter='all';render();
+ if(page==='daily'&&location.hash.startsWith('#day-'))focusDay();
+ else window.scrollTo(0,0);
+});
 function theme(dark) {
  document.documentElement.classList.toggle('dark',dark);
  $('mode').innerHTML=icon(dark?'sun':'moon');
@@ -459,12 +471,12 @@ function openSync() {
   catch{if($('copyStatus')){$('copyStatus').innerHTML='<input readonly aria-label="Progress link" value="'+esc(url)+'">';$('copyStatus').firstChild.select();}}
  };
 }
-const originalTasks=()=>[...weeks.flatMap(w=>w.tasks),...practice];
+const originalTasks=()=>[...dailyDays,...practice];
 function incoming() {
  if(!location.hash.startsWith('#progress='))return;
  const ids=new Set(location.hash.slice(10).split('.'));
  const added=originalTasks().filter(t=>ids.has(t.id)&&!done(t));
- history.replaceState(null,'',location.pathname+location.search+'#roadmap');
+ history.replaceState(null,'',location.pathname+location.search+'#daily');
  if(!added.length){toast('No new checkmarks to add');return;}
  showDialog('Import progress','<p>This snapshot adds '+added.length+' completed tasks to your tracker. Existing checkmarks will stay in place.</p><div class="actions flex"><button id="ignore" class="borderBtn">Cancel</button><button class="action" id="accept">Add checkmarks</button></div>');
  $('ignore').onclick=closeDialog;

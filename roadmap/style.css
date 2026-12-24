@@ -113,7 +113,7 @@ progress::-moz-progress-bar{background:#4edfc0}
 .meta span{display:inline-flex;align-items:center;gap:5px}
 .meta .i{width:14px;height:14px}
 .badge{color:var(--accent);background:var(--tint);font-size:11.5px;padding:3px 8px;border-radius:6px;font-weight:600}
-.tCareer,..tPractice{color:var(--violet);background:var(--lilac)}
+.tCareer,.tPractice{color:var(--violet);background:var(--lilac)}
 .tBuild{color:var(--blue);background:var(--ice)}
 .tReview,.tDesign{color:var(--amber);background:var(--sand)}
 .instruction{padding:0 18px 22px 36px;overflow-wrap:anywhere;animation:show .16s ease-out}
@@ -286,3 +286,110 @@ select{appearance:none;padding:9px 30px 9px 12px;line-height:1.35;background:var
  .brand{font-size:17px}
  .brand svg{width:24px}
 }
+
+/* Daily course */
+.coreInfo{margin:0 0 18px;font-size:14px}
+.coreInfo a{font-weight:600;display:inline}
+.courseNav{margin-bottom:17px;gap:22px;scroll-margin-top:16px}
+#dailyWeek{width:min(47%,410px);margin:0 auto 0 0;min-height:44px;font-weight:600;border-radius:11px;letter-spacing:-.2px}
+.courseNav .textBtn{white-space:nowrap}
+.resume{gap:4px}
+.dailyWork{grid-template-columns:minmax(290px,29%) minmax(0,1fr)}
+.syllabus{padding:20px 12px 14px}
+.weekHeading{padding:0 10px 13px;justify-content:space-between;font-size:17px;letter-spacing:-.4px}
+.dayButtons a{line-height:1.4;min-height:51px;display:flex}
+.dayButtons .number{width:31px;height:31px}
+.dayButtons .week.active .number.full{box-shadow:0 0 0 2px var(--tint),0 0 0 3px var(--accent)}
+.weekGoal{margin:15px 10px 7px;border-top:1px solid var(--line);padding-top:17px;color:var(--body);font-size:13.5px}
+.weekGoal strong{color:var(--accent);display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.weekGoal .i{width:16px}
+.lesson{overflow-wrap:anywhere;line-height:1.65;padding:27px 31px}
+.lessonInfo{gap:14px;flex-wrap:wrap}
+.lessonInfo .thin{gap:5px}
+.lessonInfo .i{width:16px;height:16px}
+.completed{font-weight:600;font-size:13px;gap:4px;color:var(--accent);margin-left:auto}
+.lesson h2{font-size:27px;letter-spacing:-.036em;margin:10px 0 12px;outline:none}
+.lesson h3{font-size:17px;letter-spacing:-.35px;margin:0 0 7px}
+.lesson p+p{margin-top:8px}
+.lesson .links{gap:8px 20px}
+.lesson .goal{background:var(--tint);margin:18px 0 23px}
+.lesson .goal strong{color:var(--accent)}
+.exercise{margin-top:19px;border-top:1px solid var(--line);padding-top:19px}
+.selfTest{margin:0 0 20px}
+.selfTest details{margin-top:8px}
+.selfTest details p{margin-top:7px;border-left:3px solid var(--accent);padding:5px 0 5px 15px}
+.lesson label{margin:0}
+.dayActions{justify-content:flex-end;flex-wrap:wrap;padding-top:6px;gap:12px}
+.previous{margin-right:auto}
+.outline h3{font-size:16px;margin:21px 0 7px}
+.outlineItem{display:flex;align-items:flex-start;padding:12px 8px;border-radius:10px;color:var(--body);font-size:14px;gap:12px}
+.outlineItem small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.outlineItem>small{margin-left:auto}
+.outlineItem:hover,.outlineItem.active{background:var(--tint)}
+.outlineItem b{color:var(--ink)}
+@media(min-width:921px) and (max-width:1040px){
+ nav.flex{gap:12px}
+ nav a{gap:5px}
+ nav a .i{width:16px}
+ .bar{gap:10px}
+ .brand{font-size:19px}
+ .lesson{padding:23px}
+}
+@media(max-width:920px){
+ .syllabus{margin-bottom:14px;padding:8px 10px}
+ .dayButtons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ .dayButtons a{justify-content:center;padding:4px 0;min-height:42px;margin:0}
+ .dayName,.weekHeading,.weekGoal{display:none}
+ .lesson{padding:23px}
+ .courseNav{gap:15px}
+}
+@media(max-width:680px){
+ .courseNav{flex-wrap:wrap;gap:6px;margin-bottom:7px}
+ #dailyWeek{width:100%;font-size:14px}
+ .courseNav .resume{margin-left:auto}
+ .dayButtons .number{width:29px;height:29px;font-size:11px}
+ .syllabus{padding:5px 6px;margin-bottom:12px}
+ .lessonInfo{gap:9px}
+ .lesson h2{font-size:22px}
+ .lesson p{font-size:14.5px}
+ .lesson h3{font-size:16px}
+ .lesson .links{gap:9px 15px}
+ .dayActions{gap:12px 8px}
+ .dayActions .previous{order:3;width:100%}
+ .dayActions .borderBtn,.dayActions .action{flex:1;padding:0 7px;min-height:43px}
+ .lessonInfo .completed{font-size:12px}
+ .lesson .goal p{font-size:14px}
+ .lessonInfo .thin{font-size:12px}
+ .lessonInfo .i{width:14px}
+ .lessonInfo .caps{letter-spacing:1px}
+}
+@media(max-width:365px){
+ nav.flex{gap:2px}
+ .dayActions .action,.dayActions .borderBtn{font-size:12px}
+ .dayActions .i{width:15px}
+ .dayButtons{gap:2px}
+}
+
+
+.week{border-radius:9px}
+.worksheet{background:var(--soft);border-radius:12px;padding:17px;margin:14px 0 22px}
+.worksheet p,.worksheet fieldset,.sheetHead,.worksheet strong{font-size:14px}
+.worksheet .example{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:15px}
+.worksheet fieldset{min-width:0;border:0;margin:14px 0 0;padding:0}
+.worksheet legend{padding:0;font-weight:600;color:var(--accent)}
+.sheetRow,.sheetHead{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.worksheet .sheetRow label{margin:0}
+.sheetRow textarea{font-size:14px;padding:9px}
+.sheetRow label span{display:none}
+.worksheet .scoreRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
+.scoreRow select{width:53%;max-width:200px;font-size:14px}
+#ratingTotal{display:block;color:var(--accent);margin-top:14px}
+@media(max-width:680px){
+ .sheetHead{display:none}
+ .sheetRow{display:block}
+ .sheetRow textarea{font-size:16px}
+ .worksheet{padding:12px}
+ .worksheet .scoreRow{display:block}
+ .scoreRow select{width:100%;max-width:none;font-size:16px}
+}
+
