@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e223b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>CEH Prep · Study plan</title>
+<link rel="icon" href="shield.svg">
+<link rel="stylesheet" href="../roadmap/style.css?v=3">
+<link rel="stylesheet" href="exam.css?v=1.1">
+<script defer src="course.js?v=1.1"></script>
+<script defer src="bank.js?v=1.1"></script>
+<script defer src="state.js?v=1.1"></script>
+<script defer src="quiz.js?v=1.1"></script>
+<script defer src="learn.js?v=1.1"></script>
+</head>
+<body>
+<header>
+ <div class="shell bar flex">
+  <a href="#daily" class="brand flex"><img src="shield.svg" width="36" height="40" alt=""><span>CEH <b>Prep</b></span></a>
+  <nav class="flex" aria-label="Study workspace">
+   <a href="#daily" data-icon="calendar">Study plan</a>
+   <a href="#syllabus" data-icon="map">Syllabus</a>
+   <a href="#quizzes" data-icon="checklist">Quizzes</a>
+   <a href="#mocks" data-icon="clock">Mock exams</a>
+   <a href="#results" data-icon="flag">Results</a>
+  </nav>
+    <div class="flex tools">
+      <button id="mode" class="iconBtn" title="Dark mode" aria-label="Dark mode"></button>
+      <button id="sync" class="borderBtn" data-icon="cloud"><span>Sync devices</span></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <div role="alert" id="warn" hidden></div>
+  <section id="hero" aria-label="Roadmap progress">
+    <div class="overline flex"><span></span>CEH · 312-50 exam prep</div>
+    <h1>Certified Ethical Hacker</h1>
+    <div class="flex stats"><span data-icon="calendar">90 days</span><em></em><span data-icon="map">20 modules + 2 units</span><em></em><span data-icon="clock">2 mocks</span></div>
+    <div class="meter"><div class="flex"><strong id="percent"></strong><span id="completed"></span></div>
+    <progress id="progress" aria-label="Study plan completion" max="90" value="0"></progress></div>
+  </section>
+  <div id="content"></div>
+  <footer class="flex"><span id="saving" role="status"></span><a href="../roadmap/">AppSec Path</a><button id="backup" data-icon="backup">Sync &amp; backup</button></footer>
+  <p class="fine">Independent study material. Original questions and fictional cases. No affiliation with EC-Council. Confirm your exam format with your provider.</p>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="flex modalHead"><h2 id="modalTitle"></h2><button class="iconBtn" id="close" data-icon="close" aria-label="Close"></button></div>
+  <div id="formArea"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

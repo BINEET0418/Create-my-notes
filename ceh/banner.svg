@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 240" fill="none">
+<defs>
+ <linearGradient id="bg"><stop stop-color="#091638"/><stop offset=".48" stop-color="#182f61"/><stop offset="1" stop-color="#0c1d48"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#426df5" stop-opacity=".88"/><stop offset="1" stop-color="#234ac8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x1=".3" x2=".7" y1=".1" y2="1"><stop stop-color="#bfeaff"/><stop offset=".5" stop-color="#7da4ff"/><stop offset="1" stop-color="#4063cd"/></linearGradient>
+ <linearGradient id="core" x1=".2" x2=".9" y1=".1" y2=".8"><stop stop-color="#567cf2"/><stop offset="1" stop-color="#17399f"/></linearGradient>
+ <pattern id="points" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7a9eff" opacity=".38"/></pattern>
+ <g id="wires" stroke="#769fff" stroke-width="1.2"><path d="M-65 0h-120l-30 30h-230M-55-18h-84l-58-58h-247M-42-37h-88l-84-84M-79 22h-45l-65 65h-125l-75 75M-84 42h-31l-86 86M-156-7h-80l-30-30h-130M-104 10h-54l-53 53h-45l-64 64" opacity=".42"/><g fill="#86e7ff"><circle cx="-215" cy="30" r="3"/><circle cx="-197" cy="-76" r="3"/><circle cx="-189" cy="87" r="3"/><circle cx="-156" cy="-7" r="3"/><circle cx="-256" cy="63" r="3"/><circle cx="-130" cy="-37" r="3"/></g></g>
+</defs>
+<path fill="url(#bg)" d="M0 0h1180v240H0z"/><path fill="url(#points)" d="M375 0h805v240H375z"/>
+<g transform="translate(908 120)">
+<ellipse rx="352" ry="230" fill="url(#glow)"/>
+<g stroke="#98bcff"><circle r="154" opacity=".2"/><circle r="146" opacity=".5" stroke-dasharray="1 11" stroke-width="5"/><circle r="111" opacity=".4"/><circle r="100" opacity=".3" stroke-dasharray="5 4"/></g>
+<use href="#wires"/><use href="#wires" transform="scale(-1 1)"/>
+<path fill="#112861" stroke="#2447b6" stroke-width="4" d="M0-82 72-51v53Q70 58 0 95-71 57-73 3v-54Z"/>
+<path fill="url(#rim)" stroke="#c0e8ff" stroke-width="2" d="M0-88 73-58v51Q72 49 0 87-72 49-73-7v-51Z"/>
+<path fill="url(#core)" stroke="#162f96" stroke-width="2" d="M0-78 64-52v45Q62 42 0 77-62 42-64-7v-45Z"/>
+<path fill="#9bdeff" opacity=".22" d="M0-78v155Q-62 42-64-7v-45Z"/>
+<path d="M-29-3-7 19 32-22" stroke="#173894" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-29-8-7 14 32-27" stroke="#c9fff6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>

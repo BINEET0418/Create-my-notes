@@ -1,0 +1,138 @@
+:root{--accent:#334fc3;--solid:#3555d6;--tint:#edf1ff;--bg:#f4f6fb}
+:root.dark{--accent:#a6bcff;--solid:#3655c8;--tint:#203767;--bg:#0d1729}
+:focus-visible{outline-color:#7596ff}
+.brand img{display:block}
+.action:hover{background:#2944b6}
+#hero{background:#11204a url(banner.svg) right center/cover no-repeat}
+#hero:after{background:linear-gradient(90deg,#0a1736 0%,#0a173600 68%)}
+.overline{color:#a0c9ff}
+.overline span{background:#8bc2ff;box-shadow:0 0 0 4px #96b8ff1a}
+progress{background:#d7e1fa;color:#4e6de1}
+progress::-webkit-progress-bar{background:#d7e1fa}
+progress::-webkit-progress-value{background:#4e6de1}
+progress::-moz-progress-bar{background:#4e6de1}
+#hero progress::-webkit-progress-bar{background:#394e74}
+#hero progress::-webkit-progress-value{background:#8dbfff}
+#hero progress::-moz-progress-bar{background:#8dbfff}
+#content.single{margin-top:0}
+.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
+.moduleBar{margin-bottom:18px;scroll-margin-top:14px;gap:8px 19px}
+#moduleSelect{margin:0 auto 0 0;width:min(55%,445px);font-weight:600;padding:11px 30px 11px 14px;border-radius:11px}
+.studyGrid{display:grid;grid-template-columns:32% minmax(0,1fr);gap:22px;align-items:start}
+.studyGrid>div{min-width:0}
+.topicBox{padding:24px}
+.topicBox h2{font-size:22px;margin:10px 0 20px}
+.topicBox h3{font-size:16px}
+.topicBox ol{padding:0;margin:12px 0 22px;list-style:none}
+.topicBox li{display:flex;gap:10px;align-items:baseline;color:var(--body);font-size:14px;line-height:1.4;margin-top:11px}
+.topicBox li:before{display:block;content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#819aea;transform:translateY(-2px)}
+.resourceLinks{display:grid;gap:10px;padding:17px 0 13px;border-top:1px solid var(--line)}
+.topicBox .thin{font-size:12px}
+.studyCard{padding:0;overflow:hidden}
+.daySteps{display:flex;border-bottom:1px solid var(--line);gap:8px;padding:10px 16px}
+.dayStep{flex:1;min-height:38px;border-radius:9px;justify-content:center;color:var(--body);font-size:14px;font-weight:600;gap:3px}
+.dayStep .i{width:16px;color:var(--accent)}
+.dayStep:hover{background:var(--soft)}
+.dayStep.selected{color:var(--accent);background:var(--tint)}
+.studyCard .pad{padding:25px 30px 27px}
+.studyCard .thin .i{width:16px}
+.studyCard .exercise{border-top:none;background:var(--soft);padding:16px 18px;border-radius:12px}
+.studyCard details{margin:13px 0 18px}
+.studyCard details p{margin-top:10px;border-left:3px solid var(--accent);padding-left:12px}
+.extraLinks{margin:12px 6px}
+.launch{margin-top:14px}
+.fine{font-size:12px;text-align:center;color:var(--muted);padding:0 0 25px}
+.section{margin:18px 0}
+.gapTop{margin-top:24px}
+.outlineRow{border-top:1px solid var(--line);margin:12px 0 0;padding-top:12px}
+.outlineRow summary{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.outlineRow summary>.i{margin-left:auto}
+.outlineRow[open] summary>.i{transform:rotate(180deg)}
+.outlineRow small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.outlineContent{margin:15px 40px 0;font-size:14px;color:var(--body)}
+.outlineContent>a{display:block;margin:8px 0}
+.outlineContent a:hover{text-decoration:underline}
+.papers h2,.review h2{margin:10px 0}
+.papers p{margin:0 0 14px}
+.breakdown{padding:14px 16px;background:var(--soft);border-radius:10px;margin:14px 0}
+.breakdown .split{margin-top:10px;color:var(--body);font-size:14px}
+.testPaper,.review{max-width:850px;margin:auto;overflow-wrap:anywhere}
+.timer,.markLine{font-variant-numeric:tabular-nums}
+.timer{font-weight:600;color:var(--accent);background:var(--tint);padding:6px 10px;border-radius:9px}
+.testPaper h2{margin:25px 0 20px;line-height:1.4;font-size:23px}
+.qInfo{margin:16px 0 8px}
+.options{margin:0;padding:0;min-width:0;border:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label.choice{display:flex;align-items:center;padding:13px 15px;border:1px solid var(--line);gap:12px;border-radius:11px;font-size:15px;font-weight:500;margin-bottom:11px}
+label.choice:hover{border-color:var(--accent)}
+label.choice:has(input:checked){background:var(--tint);border-color:var(--accent);color:var(--accent)}
+label.choice input[type=radio]{appearance:auto;width:17px;flex:none;height:17px;margin:0;accent-color:var(--accent);padding:0}
+label.choice b{font-weight:600;color:var(--muted)}
+.caseName{margin-bottom:12px;color:var(--accent);font-weight:600}
+#flag[aria-pressed=true]{color:var(--amber)}
+.testActions{border-top:1px solid var(--line);margin:18px 0 8px;padding-top:18px}
+.jumpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;max-height:44vh;overflow:auto;padding:5px}
+.jumpGrid button{border:1px solid var(--line);position:relative;height:38px;font-size:13px}
+.jumpGrid .hasAnswer{background:var(--tint);color:var(--accent)}
+.jumpGrid .here{outline:2px solid var(--accent)}
+.jumpGrid .marked:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#e5a125;right:3px;top:3px}
+.markLine{font-size:16px;color:var(--body)}
+.markLine strong{font-size:31px;color:var(--accent);letter-spacing:-1px;margin-right:10px}
+.review .thin{margin:10px 0}
+.reviewHead{margin:24px 0 12px}
+#reviewFilter{width:auto;margin:0;font-size:14px}
+.reviewItem{border-top:1px solid var(--line);padding:14px 0}
+.reviewItem summary{color:var(--body);font-size:15px}
+.reviewItem .badge{margin:0 7px 0 0;white-space:nowrap}
+.reviewItem p{margin-top:10px}
+.reviewItem .rightAnswer{font-weight:600;color:var(--accent)}
+.myAnswer{padding:13px 15px;margin:12px 0;border-radius:10px;white-space:pre-wrap;background:var(--soft);font-size:14px}
+label.criterion{display:flex;font-size:14px;gap:11px;align-items:flex-start;font-weight:400;margin:10px 0}
+.criterion input{width:18px;height:18px;flex:none;margin:2px 0;accent-color:var(--accent)}
+.scoreEntry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.scoreEntry+.scoreEntry{border-top:1px solid var(--line)}
+.empty .action{margin-top:16px}
+@media(min-width:921px) and (max-width:1050px){nav.flex{gap:12px}nav a{gap:4px}.bar{gap:9px}.tools{gap:3px}.brand{font-size:19px}.brand img{width:30px}}
+@media(max-width:920px){
+ .studyGrid{grid-template-columns:minmax(230px,34%) minmax(0,1fr);gap:14px}
+ .topicBox,.studyCard .pad{padding:18px}
+ .topicBox h2{font-size:20px}
+ .lesson h2{font-size:23px}
+ .daySteps{padding:8px}
+ .dayActions{gap:8px}
+ .previous{width:100%;order:3}
+ #moduleSelect{width:52%;font-size:14px}
+ #hero{background-size:auto 100%;background-position:85% center}
+}
+@media(max-width:680px){
+ .bar{gap:0}.brand img{width:29px}
+ #hero{background-position:87% center}
+ #hero:after{background:linear-gradient(90deg,#0b1a3c 1%,#0c1a3ced 33%,#09183930 91%),linear-gradient(0deg,#0b1b40 3%,#0b1b4099 55%,transparent)}
+ #hero h1{font-size:clamp(20px,5.4vw,28px)}
+ .stats{gap:7px;font-size:11.5px}.stats .i{display:none}
+ .studyGrid{display:block}
+ #moduleSelect{width:100%}
+ .moduleBar{margin-bottom:7px;gap:5px}
+ .topicBox{padding:15px 17px;margin-bottom:13px}
+ .topicBox h2{font-size:20px;margin:6px 0 11px}
+ .topicBox h3{font-size:15px}
+ .topicBox ol{margin:7px 0 12px}
+ .topicBox li{margin:6px 0;font-size:13.5px}
+ .resourceLinks{display:flex;flex-wrap:wrap;gap:5px 14px;padding:10px 0}
+ .resourceLinks b{width:100%;font-size:13px}
+ .resourceLinks .external{font-size:13px}
+ .studyCard .pad,.studyCard .exercise{padding:15px}
+ .dayStep{font-size:12px;gap:2px}.daySteps{gap:2px}
+ .outlineContent{margin:15px 0 5px}
+ .outlineRow summary{font-size:15px}
+ .testPaper h2{font-size:19px}
+ label.choice{font-size:14px;padding:12px 10px;gap:9px}
+ .testPaper .thin{font-size:11px}
+ footer.flex{flex-wrap:wrap;font-size:11px}
+ .timer{font-size:13px}
+ .breakdown .split{font-size:13px;gap:3px}
+ .breakdown .split b{white-space:nowrap}
+ .extraLinks{gap:8px}
+}
+@media(max-width:380px){nav a{font-size:10.5px}.stats{font-size:11px}.tools{gap:2px}}
