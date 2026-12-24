@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e223b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>AppSec Path · Learning roadmap</title>
+<link rel="icon" href="summit.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="plan.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="shell bar flex">
+    <a class="brand flex" href="#roadmap" aria-label="AppSec Path home">
+      <svg viewBox="0 0 40 44" width="36" height="40" aria-hidden="true"><path fill="#0b987f" d="M20 1 38 8v11q0 14-18 23Q2 33 2 19V8z"/><path fill="#1dc7a0" d="M20 1 38 8v11q0 14-18 23Z"/><path fill="#fff" d="M6 25 18 9l6 9 3-4 8 11h-5l-3-4-3 4-6-9-7 9z"/></svg>
+      <span>AppSec <b>Path</b></span>
+    </a>
+    <nav class="flex" aria-label="Workspace">
+      <a href="#roadmap" data-icon="map">Roadmap</a>
+      <a href="#practice" data-icon="flag">Practice</a>
+      <a href="#career" data-icon="case">Career kit</a>
+      <a href="#jobs" data-icon="send">Applications</a>
+    </nav>
+    <div class="flex tools">
+      <button id="mode" class="iconBtn" title="Dark mode" aria-label="Dark mode"></button>
+      <button id="sync" class="borderBtn" data-icon="cloud"><span>Sync devices</span></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <div role="alert" id="warn" hidden></div>
+  <section id="hero" aria-label="Roadmap progress">
+    <div class="overline flex"><span></span>Java &amp; Spring Boot</div>
+    <h1>Application Security</h1>
+    <div class="flex stats"><span data-icon="calendar">12 weeks</span><em></em><span data-icon="clock">6 hrs / week</span><em></em><span data-icon="checklist" id="size">60 tasks</span></div>
+    <div class="meter"><div class="flex"><strong id="percent">0% complete</strong><span id="completed">0 of 60 tasks</span></div>
+    <progress id="progress" aria-label="Overall progress" value="0" max="60"></progress></div>
+  </section>
+  <div id="content"></div>
+  <footer class="flex"><span id="saving" role="status"></span><button id="backup" data-icon="backup">Sync &amp; backup</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="flex modalHead"><h2 id="modalTitle"></h2><button class="iconBtn" id="close" data-icon="close" aria-label="Close"></button></div>
+  <div id="formArea"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
