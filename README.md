@@ -2,6 +2,15 @@
 
 Keep daily notes, project decisions and to-dos in a single HTML file. The app saves edits in your browser. You can use it locally without an account, a build step or a database.
 
+[Open My Notes](https://bineet0418.github.io/Create-my-notes/)
+
+## Using the notebook
+
+- Select **New note** or press **N**. On a phone, tap the purple **+**. Edits save as you type. Use **Done** to return to your notes.
+- **Quick start** includes a blank note, daily journal, task list and meeting notes. Click the heading to collapse it. In a task list, press Enter to add another item. You can also check off tasks from a note card.
+- Use the sidebar to browse sections, favorites and completed notes. On smaller screens, open the menu at the top left. Use the **+** beside **Sections** to add a section. Change a note’s section in the editor.
+- Search across sections with **Ctrl K** or **⌘ K**. Press **Esc** to close the editor or clear search. The moon or sun switches themes. The browser remembers your theme, layout and sorting choices.
+
 ## Run locally
 
 Clone the project and serve it with Python 3.
@@ -14,11 +23,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 On Windows, use `py -m http.server 8000 --bind 127.0.0.1` for the last command. Open [the local site](http://127.0.0.1:8000/) and leave the terminal running. Press Ctrl+C to stop the server.
 
-1. Choose **Projects** and click **+ Note**. Replace the title with *Release checklist* and type a few lines.
-2. Select **Completed** and refresh the page. Return to **Projects** to see the saved note.
+1. Choose **Projects** and click **New note**. Set the title to *Release checklist* and type a few lines.
+2. Select **Completed**, click **Done** and refresh the page. Return to **Projects** to see the saved note.
 3. Switch to **Daily Notes** and search for *checklist*. Search covers titles and text across every section. Clear the search to return to the selected section.
 
-To create your own section, use **+ Section**. To remove a note, click **Delete** and confirm.
+To remove a note, open it, click the trash icon and confirm.
 
 ## Where your notes live
 
@@ -37,9 +46,9 @@ The original page targets the maintainer's data repository. **Set up your own co
    https://api.github.com/repos/OWNER/PRIVATE_REPOSITORY/contents/notes.json
    ```
 
-   Update the repository name in the token prompt to match. Reload your local page.
+   Update the repository name in the Connect cloud dialog to match. Reload your local page.
 3. Create a short-lived [fine-grained GitHub token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) for **only** that private repository. Set **Contents** to **Read and write**. Leave other optional permissions off.
-4. Use **Connect cloud** on your trusted local copy. Enter the token in the prompt. Never put it in source code, a URL, a note or an issue. The app keeps it in memory until you reload or close the page.
+4. Use **Connect cloud** on your trusted local copy. Enter the token in the dialog. Never put it in source code, a URL, a note or an issue. The app keeps it in memory until you disconnect, reload or close the page.
 5. Test with a sample note. Wait for **Cloud saved** after an edit and confirm that `notes.json` appears in your private repository. Reconnect after reloading the page.
 
 ### Avoid losing edits
