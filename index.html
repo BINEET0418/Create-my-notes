@@ -294,9 +294,103 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;
   #saving{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.custom-section{gap:2px}
+.custom-section .nav{flex:1;min-width:0}
+.delete-section{color:var(--muted)}
+.delete-section .icon{width:17px;height:17px}
+.delete-section:hover,.remove-file:hover{color:var(--danger);background:var(--soft)}
+.attachment-count{font-size:12px;color:var(--accent);gap:6px;margin:0 0 14px}
+.attachment-count .icon,#attach .icon{width:16px;height:16px}
+#projectInfo,#attachments{padding:0 30px;flex:none}
+.project-label{display:block;font-size:13px;font-weight:600;color:var(--text)}
+#description{display:block;font-size:15px;line-height:1.45;resize:vertical;min-height:60px;max-height:165px;background:var(--rail);margin:6px 0 14px}
+#editor.project{overflow:auto}
+#editor.project #body,#editor.project #tasks{min-height:115px;padding-bottom:12px}
+#attachments{border-top:1px solid var(--line);padding-top:8px;padding-bottom:13px}
+#attach{font-size:13px;font-weight:600;color:var(--accent);padding:8px 12px;background:var(--tint);gap:6px}
+#fileHelp{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+#fileHelp.error{color:var(--danger)}
+#fileList{max-height:135px;overflow:auto}
+.file-row{gap:6px;padding:4px 0}
+.file-row:first-child{margin-top:6px}
+.file-row+.file-row{border-top:1px solid var(--line)}
+.file-row .icon{width:17px;height:17px}
+.file-name{display:block;font-size:14px;font-weight:550;text-align:left}
+.file-size{font-size:12px;color:var(--muted)}
+.file-kind{display:inline-flex;align-items:center;justify-content:center;width:42px;height:33px;margin-right:4px;background:var(--violet);color:var(--accent);font-size:10px;font-weight:700;border-radius:8px;flex:none}
+.file-kind.pdf{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--paper))}
+@media(max-width:640px){
+  #projectInfo,#attachments{padding-left:18px;padding-right:18px}
+  #description{font-size:16px}
+  .file-row{gap:3px}
+}
+@media(min-width:641px){#editor.project{height:min(720px,92dvh)}}
+#editor.project .editor-footer{position:sticky;bottom:0;background:var(--paper);flex:none}
+#editor.project .editor-bar{position:sticky;top:0;z-index:1;background:var(--paper);flex:none}
+#editor.project #title{flex:none}
+#scope{display:block;margin:auto;padding:5px;color:var(--accent);font-size:13px}
+#restore{color:var(--accent);padding:6px;font-size:13px}
+#backup{cursor:pointer}
+body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{display:none}
+#gate{display:grid;place-items:center;min-height:100dvh;padding:30px 18px;background:radial-gradient(ellipse at 18% 0%,var(--violet),transparent 54%),radial-gradient(ellipse at 90% 98%,var(--blue),transparent 50%),var(--rail)}
+.profile-card{width:min(100%,428px);padding:32px 36px;border-radius:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 16px 56px #3a246619}
+.profile-brand{font-size:20px;font-weight:740;letter-spacing:-.7px}
+#gateTitle{font-size:28px;margin:26px 0 6px}
+#gate p{font-size:14px;color:var(--text)}
+#gate #accountError{margin-top:12px;font-size:13px;color:var(--danger)}
+#accountForm>label{font-size:13px;display:block;font-weight:600;margin:17px 0 7px}
+#accountForm>#moveOption{display:flex;margin-bottom:0;font-size:13px;font-weight:500;cursor:pointer}
+.pass-entry{position:relative}
+#password{padding-right:70px}
+#gate .field{font-size:16px}
+#showPassword{position:absolute;right:8px;top:50%;margin-top:-18px;font-size:13px;height:36px;padding:0 6px;color:var(--accent)}
+#enter{width:100%;margin-top:20px;min-height:46px;font-size:15px}
+.signup-line,.guest-zone{text-align:center;font-size:14px;margin-top:16px}
+.signup-line{color:var(--text)}
+#mode,#guest{padding:5px;color:var(--accent)}
+#guest{color:var(--text)}
+.guest-zone{border-top:1px solid var(--line);padding-top:12px}
+#gate #guestHint{margin:4px auto 0;font-size:12px;color:var(--muted);max-width:300px}
+#profileBar{padding:10px 7px 0 12px;border-top:1px solid var(--line);margin-top:10px;gap:8px;font-size:14px;font-weight:600}
+#profileBar>.icon{color:var(--accent)}
+#logout{font-size:13px;color:var(--accent);padding:10px 4px}
+#logout .icon{width:17px}
+@media(max-width:480px){
+  #gate{padding:18px 14px}
+  .profile-card{padding:24px 21px;border-radius:18px}
+  #gateTitle{margin-top:20px}
+}
 </style>
 </head>
-<body>
+<body class="locked">
+<section id="gate" aria-labelledby="gateTitle">
+  <div class="profile-card">
+    <div class="row profile-brand" id="profileLogo">My Notes</div>
+    <h1 id="gateTitle">Log in</h1>
+    <p id="gateHint">Open your private notebook in this browser.</p>
+    <form id="accountForm">
+      <label for="username">Username</label>
+      <input class="field" id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40" placeholder="Enter your username">
+      <label for="password">Password</label>
+      <div class="pass-entry">
+        <input class="field" type="password" id="password" required autocomplete="current-password" maxlength="256" placeholder="Enter your password">
+        <button type="button" id="showPassword">Show</button>
+      </div>
+      <label class="row" id="moveOption" hidden><input type="checkbox" id="moveGuest">Move the guest notebook into this profile</label>
+      <p id="accountError" role="alert" hidden></p>
+      <button id="enter" class="primary" type="submit">Log in</button>
+    </form>
+    <div class="signup-line"><span id="modeHint">New here?</span> <button id="mode">Sign up</button></div>
+    <div class="guest-zone">
+      <button id="guest">Continue as guest</button>
+      <p id="guestHint">Guest notes are visible to anyone using this browser.</p>
+      <button id="scope" hidden>Use a profile on this browser</button>
+      <button id="restore">Restore encrypted backup</button>
+      <input type="file" id="restorePicker" accept=".mynotes" hidden>
+    </div>
+  </div>
+</section>
+
 <div id="scrim"></div>
 <aside id="sidebar" aria-label="Notebook">
   <div class="row brand">
@@ -315,8 +409,13 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;
     <div id="folders"></div>
   </nav>
   <div id="railFoot">
+    <button class="nav" id="backup" data-i="download" hidden>Download backup</button>
     <button class="nav" id="connect" data-i="cloud"><span id="cloudLabel">Connect cloud</span></button>
     <button class="nav" id="shortcuts" data-i="keyboard">Keyboard shortcuts</button>
+    <div id="profileBar" class="row" data-i="person">
+      <span id="identity" class="cut grow"></span>
+      <button id="logout" data-i="exit">Log out</button>
+    </div>
   </div>
 </aside>
 <main id="main">
@@ -507,12 +606,26 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;
     <button id="close" class="icon-btn" data-i="x" aria-label="Close editor" title="Close"></button>
   </div>
   <input id="title" placeholder="Note title" aria-label="Note title" autocomplete="off" autofocus>
+  <div id="projectInfo" hidden>
+    <label for="description" class="project-label">Project description</label>
+    <textarea class="field" id="description" rows="3" placeholder="What is this project about?"></textarea>
+    <label for="body" id="projectNotesLabel" class="project-label">Notes</label>
+  </div>
   <textarea class="grow" id="body" placeholder="Start writing..." aria-label="Note text"></textarea>
   <div id="taskStatus" class="task-progress" role="status" aria-live="polite" hidden></div>
   <div class="grow" id="tasks" hidden>
     <ul id="items" style="padding:0;margin:0"></ul>
     <button id="addTask" data-i="plus">Add task</button>
   </div>
+  <section id="attachments" hidden aria-label="Project files">
+    <div class="spread">
+      <span class="project-label" id="fileHeading">Files</span>
+      <button id="attach" data-i="clip">Attach files</button>
+      <input id="picker" type="file" multiple hidden>
+    </div>
+    <div id="fileList"></div>
+    <div id="fileHelp" role="status"></div>
+  </section>
   <div class="editor-footer row">
     <label class="row" id="manualDone"><input type="checkbox" id="done">Completed</label>
     <span id="taskHint" hidden>Press Enter to add a task</span>
@@ -557,6 +670,11 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;
 'use strict';
 const $ = id => document.getElementById(id);
 const icons = {
+  clip:'M20 11 11 20a6 6 0 0 1-8-8L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2',
+  exit:'M10 3H4v18h6m5-14 5 5-5 5m5-5H9',
+  lock:'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2',
   plus:'M12 5v14M5 12h14', x:'M6 6l12 12M6 18 18 6', menu:'M3 6h18M3 12h18M3 18h18',
   all:'M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm10 18v-4a2 2 0 0 1 2-2h4M8 8h8M8 12h5',
   star:'M12 2.5l3 6.2 6.8.9-4.9 4.8 1.2 6.8-6.1-3.3-6.1 3.3 1.2-6.8-4.9-4.8 6.8-.9z',
@@ -692,19 +810,267 @@ function checkData(obj) {
     throw Error('Invalid notebook format');
   }
   for (const n of obj.notes) {
+    if (typeof n.description !== 'string') delete n.description;
+    if (n.files !== undefined && (!Array.isArray(n.files) || !n.files.every(file =>
+        file && typeof file.name === 'string' && typeof file.id === 'string' &&
+        Number.isSafeInteger(file.size) && file.size >= 0))) throw Error('Invalid file details');
     if (!isChecklist(n)) continue;
     n.done = taskCounts(readTasks(n)).complete;
     if (!n.done || !validTime(n.completedAt)) n.completedAt = null;
   }
   return obj;
 }
-try {
-  const saved = localStorage.getItem(key);
-  if (saved !== null) data = checkData(JSON.parse(saved));
-} catch {
-  blocked = true;
-  storageError = 'Could not read the local notebook. Saving is paused to protect your notes. Copy any new text before reloading.';
+// The original notebook still uses localStorage. Each signed-in profile has
+// separate encrypted data and file records. No password or key is persisted.
+let account = null, localWrite = null, pendingBook = null, fileBusy = false;
+let dbReady;
+function openDb() {
+  if (!dbReady) dbReady = new Promise((resolve,reject) => {
+    const request = indexedDB.open('my-notes-workspaces',1);
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore('people');
+      request.result.createObjectStore('files');
+    };
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(request.result);
+  }).catch(error => { dbReady = null; throw error; });
+  return dbReady;
 }
+async function transaction(store,mode,run) {
+  const db = await openDb();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(store,mode);
+    tx.onabort = () => reject(tx.error || Error('Transaction cancelled'));
+    const result = run(tx.objectStore(store),tx);
+    tx.oncomplete = () => resolve(result?.result);
+  });
+}
+const readRecord = (store,id) => transaction(store,'readonly',s => s.get(id));
+const encode = str => new TextEncoder().encode(str);
+const randomBytes = size => crypto.getRandomValues(new Uint8Array(size));
+async function derive(password,salt) {
+  const material = await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},
+    material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function protect(user,bytes,kind) {
+  const iv = randomBytes(12);
+  const additionalData = encode(JSON.stringify([user.name,kind]));
+  const cipher = await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData},user.secret,bytes);
+  return {iv,cipher};
+}
+function unlock(user,record,kind) {
+  const additionalData = encode(JSON.stringify([user.name,kind]));
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv,additionalData},user.secret,record.cipher);
+}
+async function readBook(user,record) {
+  const bytes = await unlock(user,record.book,'book');
+  return checkData(JSON.parse(new TextDecoder().decode(bytes)));
+}
+// Set only after provisioning the owner's Supabase project and testing its policies.
+// This is a browser client. Never place a service-role key or admin secret here.
+const service = null;
+let useCloud = !!service;
+const bucketPath = '/storage/v1/object/my-notes-files';
+function base64(bytes) {
+  const view = new Uint8Array(bytes);
+  let str = '';
+  for (let i=0;i<view.length;i+=8192) str += String.fromCharCode(...view.subarray(i,i+8192));
+  return btoa(str);
+}
+function bytes64(text) {
+  return Uint8Array.from(atob(text),c => c.charCodeAt(0));
+}
+async function request(path,method,body,access,extra={}) {
+  const headers = {apikey:service.publishableKey,...extra};
+  if (access) headers.Authorization = 'Bearer '+access;
+  if (body instanceof Blob) headers['Content-Type'] = 'application/octet-stream';
+  else if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    body = JSON.stringify(body);
+  }
+  const response = await fetch(service.url+path,{method,headers,body,cache:'no-store',redirect:'error',
+    credentials:'omit',signal:AbortSignal.timeout(body instanceof Blob ? 120000 : 45000)});
+  if (!response.ok) throw Object.assign(Error('Service request failed'),{status:response.status});
+  return response;
+}
+async function cloudRequest(user,path,method='GET',body,extra) {
+  const call = () => request(path,method,body,user.session.access_token,extra);
+  const access = user.session.access_token;
+  try { return await call(); }
+  catch (error) {
+    if (error.status !== 401) throw error;
+    if (user.session.access_token === access) {
+      if (!user.refreshing) {
+        user.refreshing = request('/auth/v1/token?grant_type=refresh_token','POST',
+          {refresh_token:user.session.refresh_token}).then(r => r.json()).then(session => {
+          if (!session.access_token || session.user?.id !== user.uid) throw Error('Invalid session');
+          user.session = session;
+        }).finally(() => user.refreshing = null);
+      }
+      await user.refreshing;
+    }
+    return call();
+  }
+}
+function bookUrl(user) {
+  return '/rest/v1/my_notebooks?owner_id=eq.'+encodeURIComponent(user.uid);
+}
+async function fetchBook(user) {
+  if (!user.uid) return readRecord('people',user.name);
+  const rows = await (await cloudRequest(user,bookUrl(user))).json();
+  if (!rows.length) return null;
+  const row = rows[0];
+  if (row.owner_id !== user.uid) throw Error('Invalid owner');
+  return {revision:row.revision,salt:bytes64(row.salt),book:{iv:bytes64(row.iv),cipher:bytes64(row.ciphertext).buffer}};
+}
+async function saveRemote(user,book,create=false) {
+  const body = {revision:user.revision+1,iv:base64(book.iv),ciphertext:base64(book.cipher)};
+  if (create) Object.assign(body,{owner_id:user.uid,salt:base64(user.salt)});
+  const path = create ? '/rest/v1/my_notebooks' : bookUrl(user)+'&revision=eq.'+user.revision;
+  const saved = await (await cloudRequest(user,path+(create?'?':'&')+'select=revision',
+    create?'POST':'PATCH',body,{Prefer:'return=representation'})).json();
+  if (saved.length !== 1 || saved[0].revision !== body.revision) throw Error('conflict');
+  user.revision = body.revision;
+}
+function remoteFile(user,id) {
+  if (!/^[0-9a-f-]{36}$/.test(id)) throw Error('Invalid file id');
+  return user.uid+'/'+id;
+}
+async function fileRecord(user,id) {
+  if (!user?.uid) return readRecord('files',fileKey(user,id));
+  const res = await cloudRequest(user,'/storage/v1/object/authenticated/my-notes-files/'+remoteFile(user,id));
+  const bytes = await res.arrayBuffer();
+  return {iv:new Uint8Array(bytes.slice(0,12)),cipher:bytes.slice(12)};
+}
+async function cloudLogin(name,password,signup,raw) {
+  const digest = await crypto.subtle.digest('SHA-256',encode(name));
+  const alias = Array.from(new Uint8Array(digest).slice(0,24),n=>n.toString(16).padStart(2,'0')).join('');
+  // The hosted password verifier gets a separate credential from the vault key.
+  const material = await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits']);
+  const credential = await crypto.subtle.deriveBits({name:'PBKDF2',salt:encode('notes-login-v1/'+service.url+'/'+name),
+    iterations:600000,hash:'SHA-256'},material,256);
+  const authPath = signup ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password';
+  const session = await (await request(authPath,'POST',{email:alias+'@profiles.invalid',password:base64(credential)})).json();
+  if (!session.access_token || !session.user?.id) throw Error('Account setup incomplete');
+  const user = {name,session,uid:session.user.id,revision:0};
+  const existing = await fetchBook(user);
+  user.salt = existing ? existing.salt : randomBytes(16);
+  user.secret = await derive(password,user.salt);
+  if (existing) {
+    user.revision = existing.revision;
+    enterNotebook(user,await readBook(user,existing));
+    return;
+  }
+  const initial = raw === null ? {sections:[...defaults],notes:[]} : checkData(JSON.parse(raw));
+  for (const file of initial.notes.flatMap(n=>n.files || [])) {
+    await putFile(user,file.id,await getFile(null,file.id));
+  }
+  await saveRemote(user,await protect(user,encode(JSON.stringify(initial)),'book'),true);
+  enterNotebook(user,initial);
+}
+let checkingCloud = false;
+async function checkForChanges() {
+  const user = account;
+  const safe = () => user?.uid && user === account && !localWrite && !storageError &&
+    !document.hidden && !document.querySelector('dialog[open]');
+  if (!safe() || checkingCloud) return;
+  checkingCloud = true;
+  try {
+    const result = await cloudRequest(user,bookUrl(user)+'&select=revision');
+    const [latest] = await result.json();
+    if (latest && latest.revision > user.revision) {
+      const next = await fetchBook(user);
+      const notebook = await readBook(user,next);
+      if (safe() && next.revision > user.revision) {
+        data = notebook;
+        user.revision = next.revision;
+        if (view === 'folder' && !data.sections.includes(folder)) navigate('all');
+        else render();
+      }
+    }
+    if (safe()) { syncError = ''; updateStatus(); }
+  } catch {
+    if (safe()) { syncError = 'Unable to refresh. Check your connection.'; updateStatus(); }
+  } finally { checkingCloud = false; }
+}
+if (service) {
+  setInterval(checkForChanges,30000);
+  window.addEventListener('focus',checkForChanges);
+  document.addEventListener('visibilitychange',checkForChanges);
+}
+
+function queueBook() {
+  pendingBook = JSON.stringify(data);
+  if (localWrite) return;
+  const user = account;
+  localWrite = (async () => {
+    while (pendingBook !== null) {
+      if (user.uid) await new Promise(resolve => setTimeout(resolve,350));
+      const snapshot = pendingBook;
+      pendingBook = null;
+      const book = await protect(user,encode(snapshot),'book');
+      if (user.uid) {
+        await saveRemote(user,book);
+        storageError = syncError = '';
+        continue;
+      }
+      // Check the revision and write in one transaction to protect another tab.
+      let conflict = false;
+      await transaction('people','readwrite',store => {
+        const read = store.get(user.name);
+        read.onsuccess = () => {
+          if (read.result?.revision !== user.revision) { conflict = true; return; }
+          store.put({book,salt:user.salt,revision:user.revision+1},user.name);
+        };
+      });
+      if (conflict) throw Error('conflict');
+      user.revision++;
+      storageError = '';
+    }
+  })().catch(error => {
+    storageError = error.message === 'conflict'
+      ? 'Another session updated this notebook. Copy unsaved edits, then reload to see the latest version.'
+      : user.uid ? 'Cloud save failed. Keep this page open, check your connection and edit again to retry.'
+      : 'Unable to save to this browser. Check free storage and copy your edits before leaving.';
+  }).finally(() => {
+    localWrite = null;
+    updateStatus();
+  });
+}
+const fileKey = (user,id) => [user?.name || '',id];
+async function putFile(user,id,bytes) {
+  const record = user ? await protect(user,bytes,'file/'+id) : bytes;
+  if (user?.uid) {
+    await cloudRequest(user,bucketPath+'/'+remoteFile(user,id),'POST',new Blob([record.iv,record.cipher],{type:'application/octet-stream'}));
+    return;
+  }
+  await transaction('files','readwrite',store => store.add(record,fileKey(user,id)));
+}
+async function getFile(user,id) {
+  const record = await fileRecord(user,id);
+  if (!record) throw Error('missing');
+  return user ? unlock(user,record,'file/'+id) : record;
+}
+async function removeFiles(user,files) {
+  if (!files.length) return;
+  if (user?.uid) {
+    await cloudRequest(user,bucketPath,'DELETE',{prefixes:files.map(file => remoteFile(user,file.id))});
+    return;
+  }
+  await transaction('files','readwrite',store => {
+    for (const file of files) store.delete(fileKey(user,file.id));
+  });
+}
+async function discardFiles(files) {
+  const user = account;
+  if (localWrite) await localWrite;
+  if (!storageError) {
+    try { await removeFiles(user,files); }
+    catch { toast('The note was updated, but file storage could not be cleared.'); }
+  }
+}
+
 function pref(name) {
   try { return localStorage.getItem('my-notes-ui-'+name); } catch { return null; }
 }
@@ -719,17 +1085,18 @@ function toast(msg) {
 }
 function updateStatus() {
   const error = storageError || syncError;
-  const msg = storageError ? 'Not saved locally' : syncError ? 'Sync failed' :
-    !token ? 'Saved locally' : dirty || busy ? 'Saving to cloud…' : 'Cloud saved';
+  const msg = storageError ? 'Not saved' : syncError ? 'Sync failed' :
+    localWrite ? 'Saving…' : account?.uid ? 'Cloud saved' : account ? 'Saved in browser' : !token ? 'Saved locally' : dirty || busy ? 'Saving to cloud…' : 'Cloud saved';
   $('status').classList.toggle('error',!!error);
   $('status').replaceChildren(icon(error ? 'x' : token ? 'saved' : 'done'),el('span','',msg));
   $('storageAlert').hidden = !error;
   $('storageAlert').textContent = error;
-  $('saving').textContent = storageError ? 'Copy before closing' : syncError ? 'Saved locally only' : msg;
+  $('saving').textContent = storageError ? 'Copy before closing' : syncError ? (account?.uid ? 'Refresh failed' : 'Saved locally only') : msg;
   $('cloudLabel').textContent = token ? 'Disconnect cloud' : 'Connect cloud';
 }
 function local() {
   if (blocked) return;
+  if (account) return queueBook();
   try {
     localStorage.setItem(key,JSON.stringify(data));
     storageError = '';
@@ -739,7 +1106,7 @@ function local() {
 }
 function save() {
   local();
-  if (token) {
+  if (token && !account) {
     dirty = true;
     clearTimeout(timer);
     timer = setTimeout(sync,900);
@@ -767,7 +1134,7 @@ function api(auth,body) {
   });
 }
 async function sync() {
-  if (busy || !dirty || !token) return;
+  if (account || busy || !dirty || !token) return;
   busy = true;
   dirty = false;
   updateStatus();
@@ -788,6 +1155,7 @@ async function sync() {
   }
 }
 $('connect').onclick = () => {
+  if (account) return;
   menu(false);
   if (token) {
     if (busy || dirty) { toast('Finishing cloud save. Try again in a moment.'); return; }
@@ -805,7 +1173,7 @@ $('cloud').oncancel = e => { if ($('link').disabled) e.preventDefault(); };
 $('cloudForm').onsubmit = async e => {
   e.preventDefault();
   const auth = $('token').value.trim();
-  if (!auth || $('link').disabled) return;
+  if (account || !auth || $('link').disabled) return;
   $('token').value = '';
   const cancel = $('cloud').querySelector('[data-close]');
   cancel.disabled = $('link').disabled = true;
@@ -844,7 +1212,7 @@ $('cloudForm').onsubmit = async e => {
   }
 };
 window.addEventListener('beforeunload',e => {
-  if (busy || dirty || (storageError && data.notes.length)) {
+  if (fileBusy || localWrite || busy || dirty || (storageError && data.notes.length)) {
     e.preventDefault();
     e.returnValue = true;
   }
@@ -896,6 +1264,9 @@ function toggleStar(n,button) {
   if (view === 'star' && !$('search').value.trim()) render();
   else renderNav();
 }
+function searchText(n) {
+  return [n.title,n.body,n.description,...(n.files || []).map(file => file.name)].join(' ').toLowerCase();
+}
 function card(n) {
   const article = el('article','note'+(n.done ? ' done' : ''));
   const row = el('div','row');
@@ -908,7 +1279,8 @@ function card(n) {
   star.append(icon('star'));
   star.onclick = () => toggleStar(n,star);
   row.append(open,star);
-  const preview = el('div','preview',n.body.trim().slice(0,500) || 'No text yet');
+  const summary = (n.description || '').trim() || n.body.trim();
+  const preview = el('div','preview',summary.slice(0,500) || (n.files?.length ? 'Project files' : 'No text yet'));
   article.append(row,preview);
   if (isChecklist(n)) {
     const rows = readTasks(n);
@@ -938,6 +1310,11 @@ function card(n) {
     showProgress(status,rows,n);
     article.append(status);
   }
+  if (n.files?.length) {
+    const attached = el('div','row attachment-count');
+    attached.append(icon('clip'),el('span','cut',n.files.length === 1 ? n.files[0].name : n.files.length+' files'));
+    article.append(attached);
+  }
   const meta = el('div','meta row');
   const tag = el('span','tag row');
   const dot = el('span','dot');
@@ -962,12 +1339,40 @@ function card(n) {
   article.append(meta);
   return article;
 }
+function folderButton(section,active) {
+  const button = navButton('folder',section,active);
+  if (defaults.includes(section)) return button;
+  const group = el('div','row custom-section');
+  const remove = el('button','icon-btn delete-section');
+  remove.title = 'Delete section “'+section+'”';
+  remove.setAttribute('aria-label',remove.title);
+  remove.append(icon('trash'));
+  remove.onclick = async () => {
+    if (defaults.includes(section) || !data.sections.includes(section)) return;
+    const notes = data.notes.filter(note => note.section === section);
+    const detail = !notes.length ? 'This section is empty.' :
+      (notes.length === 1 ? 'The note will move' : 'All '+notes.length+' notes will move')+
+      ' to Daily Notes. Their contents and attachments will be kept.';
+    if (!await ask('Delete “'+section+'”?',detail,'Delete section')) return;
+    for (const note of notes) note.section = defaults[0];
+    data.sections = data.sections.filter(name => name !== section);
+    save();
+    if (view === 'folder' && folder === section) {
+      if (notes.length) navigate('folder',defaults[0]);
+      else navigate('all');
+    } else render();
+    toast(notes.length ? 'Section deleted. Notes moved to Daily Notes.' : 'Section deleted');
+  };
+  group.append(button,remove);
+  return group;
+}
+
 function renderNav() {
   const searching = !!$('search').value.trim();
   $('views').replaceChildren(...Object.entries(views).map(([type,title]) =>
     navButton(type,title,!searching && view === type)));
   $('folders').replaceChildren(...data.sections.map(s =>
-    navButton('folder',s,!searching && view === 'folder' && folder === s)));
+    folderButton(s,!searching && view === 'folder' && folder === s)));
 }
 function render() {
   const q = $('search').value.trim().toLowerCase();
@@ -977,7 +1382,7 @@ function render() {
   $('hotkey').hidden = !!$('search').value;
   $('clear').hidden = !$('hotkey').hidden;
   renderNav();
-  const notes = data.notes.filter(n => q ? (n.title+' '+n.body).toLowerCase().includes(q) : matches(n,view,folder));
+  const notes = data.notes.filter(n => q ? searchText(n).includes(q) : matches(n,view,folder));
   const sort = $('sort');
   $('sortLabel').textContent = sort.selectedOptions[0].textContent;
   notes.sort((a,b) => sort.value === 'alpha' ? a.title.localeCompare(b.title) :
@@ -1143,6 +1548,110 @@ function displayBody() {
     $('done').checked = !!current.done;
   }
 }
+const maxBytes = 20*1024*1024;
+function fileHelp(message='',error=false) {
+  $('fileHelp').textContent = message || (account?.uid ? 'Encrypted in your account' : account ? 'Encrypted in this browser' : 'Files stay in this browser')+' · Up to 20 MB each';
+  $('fileHelp').classList.toggle('error',error);
+}
+function projectFields() {
+  const project = current.section === defaults[1];
+  const info = project || !!current.description;
+  const files = project || !!current.files?.length;
+  $('editor').classList.toggle('project',info || files);
+  $('projectInfo').hidden = !info;
+  $('projectNotesLabel').hidden = checklist;
+  $('attachments').hidden = !files;
+  $('title').placeholder = project ? 'Project title' : 'Note title';
+  $('body').placeholder = project ? 'Add project notes, decisions or next steps...' : 'Start writing...';
+  $('fileList').replaceChildren();
+  if (files) renderFiles();
+}
+function fileSize(size) {
+  if (size < 1024) return size+' B';
+  return size < 1048576 ? Math.ceil(size/1024)+' KB' : (size/1048576).toFixed(1)+' MB';
+}
+function downloadBlob(blob,name) {
+  const url = URL.createObjectURL(blob);
+  const a = el('a','');
+  a.download = name;
+  a.href = url;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+}
+function renderFiles() {
+  const note = current;
+  const files = note.files || [];
+  $('fileHeading').textContent = files.length ? 'Files ('+files.length+')' : 'Files';
+  fileHelp();
+  $('fileList').replaceChildren(...files.map(file => {
+    const row = el('div','row file-row');
+    const ext = file.name.match(/\.([a-z0-9]{1,5})$/i)?.[1].toUpperCase() || 'FILE';
+    const badge = el('span','file-kind'+(ext === 'PDF' ? ' pdf' : ''),ext);
+    const name = el('button','cut file-name grow',file.name);
+    const download = el('button','icon-btn');
+    const remove = el('button','icon-btn remove-file');
+    name.title = download.title = 'Download '+file.name;
+    download.setAttribute('aria-label',download.title);
+    remove.title = 'Remove '+file.name;
+    remove.setAttribute('aria-label',remove.title);
+    download.append(icon('download'));
+    remove.append(icon('x'));
+    name.onclick = download.onclick = async () => {
+      try {
+        const bytes = await getFile(account,file.id);
+        if (current !== note) return;
+        downloadBlob(new Blob([bytes],{type:'application/octet-stream'}),file.name);
+        fileHelp();
+      } catch {
+        if (current === note) fileHelp(account?.uid ? 'Unable to download. Check your connection.' : 'File unavailable. Open it in the browser where it was attached.',true);
+      }
+    };
+    remove.onclick = async () => {
+      if (fileBusy || !await ask('Remove attachment?',file.name+' will be removed from this project.','Remove')) return;
+      if (current !== note) return;
+      note.files = note.files.filter(f => f.id !== file.id);
+      edit();
+      projectFields();
+      discardFiles([file]);
+    };
+    row.append(badge,name,el('span','file-size',fileSize(file.size)),download,remove);
+    return row;
+  }));
+}
+$('attach').onclick = () => $('picker').click();
+$('picker').onchange = async () => {
+  const files = Array.from($('picker').files);
+  $('picker').value = '';
+  if (fileBusy || !current || !files.length) return;
+  if (files.some(f => f.size > maxBytes)) return fileHelp('Choose files of 20 MB or less. No files were added.',true);
+  const note = current, user = account, added = [];
+  const buttons = ['attach','close','finish','delete','section'];
+  fileBusy = true;
+  buttons.forEach(id => $(id).disabled = true);
+  fileHelp('Saving files…');
+  try {
+    for (const file of files) {
+      const id = crypto.randomUUID();
+      await putFile(user,id,await file.arrayBuffer());
+      added.push({id,name:file.name,size:file.size});
+    }
+    note.files = [...(note.files || []),...added];
+    edit();
+    renderFiles();
+    if (localWrite) await localWrite;
+    if (storageError) fileHelp(storageError,true);
+  } catch {
+    if (!note.files?.includes(added[0])) await removeFiles(user,added).catch(() => {});
+    fileHelp('Could not attach the files. Check available browser storage and try again.',true);
+  } finally {
+    fileBusy = false;
+    buttons.forEach(id => $(id).disabled = false);
+  }
+};
+$('editor').oncancel = e => { if (fileBusy) e.preventDefault(); };
+
 function openEditor(n,isNew=false) {
   current = n;
   draft = isNew;
@@ -1153,6 +1662,8 @@ function openEditor(n,isNew=false) {
   $('favorite').setAttribute('aria-pressed',!!n.star);
   $('delete').hidden = draft;
   displayBody();
+  $('description').value = n.description || '';
+  projectFields();
   updateStatus();
   if (draft && !storageError) $('saving').textContent = 'New note';
   $('editor').showModal();
@@ -1167,6 +1678,7 @@ function openEditor(n,isNew=false) {
 }
 function edit(now=Date.now()) {
   current.title = $('title').value;
+  if (!$('projectInfo').hidden) current.description = $('description').value;
   if (checklist) {
     const rows = Array.from($('items').children,item => item.task);
     writeTasks(current,rows,now);
@@ -1183,7 +1695,7 @@ function edit(now=Date.now()) {
   }
   save();
 }
-$('title').oninput = $('body').oninput = $('done').onchange = () => edit();
+$('description').oninput = $('title').oninput = $('body').oninput = $('done').onchange = () => edit();
 $('section').onchange = () => {
   current.section = $('section').value;
   if (checklist && !isChecklist(current)) {
@@ -1197,19 +1709,22 @@ $('section').onchange = () => {
     }
   }
   if (checklist !== isChecklist(current)) displayBody();
+  projectFields();
   edit();
 };
 $('title').onkeydown = e => {
   if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.isComposing) {
     e.preventDefault();
-    (checklist ? firstTask() : $('body')).focus();
+    (checklist ? firstTask() : !$('projectInfo').hidden ? $('description') : $('body')).focus();
   }
 };
 $('favorite').onclick = () => toggleStar(current,$('favorite'));
 $('delete').onclick = async () => {
   if (!await ask('Delete note?', '“'+(current.title.trim() || 'Untitled note')+'” will be permanently removed from your notebook.', 'Delete')) return;
+  const removed = current.files || [];
   data.notes = data.notes.filter(n => n !== current);
   save();
+  discardFiles(removed);
   $('editor').close();
   toast('Note deleted');
 };
@@ -1221,10 +1736,11 @@ $('close').onclick = () => $('editor').close();
 $('editor').onclose = () => {
   const n = current;
   current = null;
+  $('picker').value = '';
   if (draft) return;
   if (data.notes.includes(n) && ($('search').value.trim() || !matches(n,view,folder))) {
     if (!$('search').value.trim() && view === 'folder' && n.section !== folder) navigate('folder',n.section);
-    else if ($('search').value.trim() && (n.title+' '+n.body).toLowerCase().includes($('search').value.toLowerCase().trim())) render();
+    else if ($('search').value.trim() && searchText(n).includes($('search').value.toLowerCase().trim())) render();
     else navigate('all');
   } else render();
 };
@@ -1270,7 +1786,7 @@ if (/Mac|iPhone|iPad/.test(navigator.platform)) {
   $('finishKey').textContent = '⌘ Enter';
 }
 document.addEventListener('keydown',e => {
-  if (e.isComposing || e.defaultPrevented) return;
+  if (document.body.classList.contains('locked') || e.isComposing || e.defaultPrevented) return;
   const mod = e.ctrlKey || e.metaKey;
   if (document.querySelector('dialog[open]')) {
     if ($('editor').open && !$('confirm').open && mod && e.key === 'Enter') {
@@ -1306,8 +1822,267 @@ theme(pref('theme') === 'dark');
 templates(pref('templates') !== 'closed');
 layout(pref('layout') === 'list' ? 'list' : 'grid');
 if (['recent','old','alpha'].includes(pref('sort'))) $('sort').value = pref('sort');
-updateStatus();
-render();
+// A password unlocks one local profile. The optional legacy GitHub connection
+// belongs exclusively to the original, shared guest notebook.
+// A portable snapshot uses the same encrypted book and file records as IndexedDB.
+// The file identifiers, names and sizes are inside the encrypted notebook.
+const backupTag = 'MYNOTES1';
+let restoreFile = null;
+$('backup').onclick = async () => {
+  if (!account || fileBusy) return;
+  const user = account;
+  $('backup').disabled = true;
+  try {
+    if (localWrite) await localWrite;
+    if (storageError) throw Error();
+    const record = await fetchBook(user);
+    if (record.revision !== user.revision) throw Error();
+    const snapshot = await readBook(user,record);
+    const length = new DataView(new ArrayBuffer(4));
+    length.setUint32(0,record.book.cipher.byteLength);
+    const parts = [backupTag,record.salt,length,record.book.iv,record.book.cipher];
+    for (const file of snapshot.notes.flatMap(n => n.files || [])) {
+      const stored = await fileRecord(user,file.id);
+      if (!stored || stored.cipher.byteLength !== file.size+16) throw Error();
+      parts.push(stored.iv,stored.cipher);
+    }
+    if (user !== account) return;
+    downloadBlob(new Blob(parts,{type:'application/octet-stream'}),'My-Notes-'+new Date().toISOString().slice(0,10)+'.mynotes');
+    toast('Keep your backup, username and password safe.');
+  } catch {
+    toast('Backup failed. Check that all edits and attachments are saved.');
+  } finally {
+    $('backup').disabled = false;
+  }
+};
+async function importProfile(file,name,password) {
+  let offset = 0;
+  async function read(length) {
+    if (length <= 0 || offset+length > file.size) throw Error('Invalid backup');
+    const start = offset;
+    offset += length;
+    return file.slice(start,offset).arrayBuffer();
+  }
+  if (new TextDecoder().decode(await read(8)) !== backupTag) throw Error('Invalid backup');
+  const salt = new Uint8Array(await read(16));
+  const size = new DataView(await read(4)).getUint32(0);
+  if (size > 64*1024*1024) throw Error('Invalid backup');
+  const user = {name,salt,revision:1,secret:await derive(password,salt)};
+  const book = {iv:new Uint8Array(await read(12)),cipher:await read(size)};
+  const record = {salt,revision:1,book};
+  const initial = await readBook(user,record);
+  const copied = [];
+  try {
+    for (const attachment of initial.notes.flatMap(n => n.files || [])) {
+      if (attachment.size > maxBytes) throw Error('Invalid attachment');
+      const item = {iv:new Uint8Array(await read(12)),cipher:await read(attachment.size+16)};
+      await unlock(user,item,'file/'+attachment.id);
+      await transaction('files','readwrite',store => store.add(item,fileKey(user,attachment.id)));
+      copied.push(attachment);
+    }
+    if (offset !== file.size) throw Error('Invalid backup');
+    await transaction('people','readwrite',store => store.add(record,name));
+  } catch (error) {
+    await removeFiles(user,copied).catch(() => {});
+    throw error;
+  }
+  enterNotebook(user,initial);
+  restoreFile = null;
+  toast('Backup restored to this browser');
+}
+$('restore').onclick = () => $('restorePicker').click();
+$('restorePicker').onchange = () => {
+  const file = $('restorePicker').files[0];
+  $('restorePicker').value = '';
+  if (!file || authenticating) return;
+  setMode(false);
+  restoreFile = file;
+  $('gateTitle').textContent = 'Restore a backup';
+  $('gateHint').textContent = 'Enter the original username and password to open this backup in a new browser. Existing profiles cannot be overwritten.';
+  $('enter').textContent = 'Restore';
+  $('modeHint').textContent = 'Changed your mind?';
+  $('mode').textContent = 'Cancel';
+  $('username').focus();
+};
+
+let creating = false, authenticating = false;
+$('profileLogo').prepend(document.querySelector('.brand svg').cloneNode(true));
+function existingBook() {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function setMode(signup) {
+  restoreFile = null;
+  creating = signup;
+  const existing = existingBook() !== null;
+  $('gateTitle').textContent = signup ? 'Create a profile' : 'Log in';
+  $('gateHint').textContent = signup
+    ? 'Saved only in this browser. Use a unique password and keep it safe. There is no password reset.'
+    : 'Open your private notebook in this browser.';
+  $('enter').textContent = signup ? 'Sign up' : 'Log in';
+  $('modeHint').textContent = signup ? 'Already have a profile?' : 'New here?';
+  $('mode').textContent = signup ? 'Log in' : 'Sign up';
+  $('password').autocomplete = signup ? 'new-password' : 'current-password';
+  $('password').placeholder = signup ? 'At least 8 characters' : 'Enter your password';
+  $('password').type = 'password';
+  $('showPassword').textContent = 'Show';
+  $('password').value = '';
+  $('moveGuest').checked = false;
+  $('moveOption').hidden = !signup || !existing;
+  $('accountError').hidden = true;
+  $('scope').hidden = !service;
+  $('scope').textContent = useCloud ? 'Use a profile on this browser' : 'Use a cloud account';
+  $('restore').hidden = useCloud;
+  if (useCloud) {
+    $('gateTitle').textContent = signup ? 'Create an account' : 'Log in';
+    $('gateHint').textContent = signup
+      ? 'Sync your notes and files across devices. Keep your password safe. It cannot be reset.'
+      : 'Open your notes and files on any device.';
+    $('moveOption').lastChild.textContent = 'Copy the guest notebook into this account';
+  } else {
+    $('moveOption').lastChild.textContent = 'Move the guest notebook into this profile';
+  }
+  $('guest').textContent = existing ? 'Open existing guest notebook' : 'Continue as guest';
+}
+$('scope').onclick = () => { useCloud = !useCloud; setMode(false); };
+$('mode').onclick = () => { setMode(restoreFile ? false : !creating); $('username').focus(); };
+$('showPassword').onclick = () => {
+  const visible = $('password').type === 'text';
+  $('password').type = visible ? 'password' : 'text';
+  $('showPassword').textContent = visible ? 'Show' : 'Hide';
+};
+function accountError(message) {
+  $('accountError').textContent = message;
+  $('accountError').hidden = false;
+}
+function enterNotebook(user,notebook) {
+  account = user;
+  data = notebook;
+  $('accountForm').reset();
+  $('password').type = 'password';
+  $('identity').textContent = user ? user.name : 'Guest';
+  $('identity').title = user ? (user.uid ? 'Cloud account · ' : 'Local profile · ')+user.name : 'Shared guest notebook';
+  $('connect').hidden = !!user;
+  $('backup').hidden = !user;
+  document.body.classList.remove('locked');
+  updateStatus();
+  navigate('all');
+}
+$('guest').onclick = () => {
+  try {
+    const raw = localStorage.getItem(key);
+    enterNotebook(null,raw === null ? {sections:[...defaults],notes:[]} : checkData(JSON.parse(raw)));
+  } catch {
+    accountError('The guest notebook could not be opened. Your original browser data has not been replaced.');
+  }
+};
+async function createProfile(user,raw) {
+  const initial = raw === null ? {sections:[...defaults],notes:[]} : checkData(JSON.parse(raw));
+  const files = initial.notes.flatMap(note => note.files || []);
+  const book = await protect(user,encode(JSON.stringify(initial)),'book');
+  const record = {book,salt:user.salt,revision:1};
+  // Verify the complete encrypted copy before removing any guest data.
+  const verified = await readBook(user,record);
+  const copied = [];
+  try {
+    for (const file of files) {
+      const bytes = await getFile(null,file.id);
+      await putFile(user,file.id,bytes);
+      copied.push(file);
+    }
+    await transaction('people','readwrite',store => store.add(record,user.name));
+  } catch (error) {
+    // Only clean up unique copies made by this attempt.
+    await removeFiles(user,copied).catch(() => {});
+    throw error;
+  }
+  if (raw !== null) {
+    try {
+      if (existingBook() !== raw) throw Error('Guest notebook changed');
+      localStorage.removeItem(key);
+      await removeFiles(null,files);
+    } catch {
+      toast('Profile saved. The original guest copy may still be on this device.');
+    }
+  }
+  return verified;
+}
+$('accountForm').onsubmit = async e => {
+  e.preventDefault();
+  if (authenticating) return;
+  const name = $('username').value.trim().toLowerCase();
+  const password = $('password').value;
+  if (!/^[\p{L}\p{N}_.-]{1,40}$/u.test(name)) return accountError('Use letters, numbers, dots, hyphens or underscores for your username.');
+  if (creating && password.length < 8) return accountError('Use at least 8 characters for your password.');
+  if (!window.crypto?.subtle || (!useCloud && !window.indexedDB)) return accountError('Profiles need HTTPS and browser storage. Please open this site over HTTPS.');
+  authenticating = true;
+  $('accountError').hidden = true;
+  const controls = ['enter','mode','guest','username','password','moveGuest','showPassword','restore','scope'];
+  controls.forEach(id => $(id).disabled = true);
+  $('enter').textContent = creating ? 'Creating profile…' : 'Opening notebook…';
+  try {
+    if (useCloud) {
+      const raw = creating && $('moveGuest').checked ? existingBook() : null;
+      if (raw !== null && !await ask('Copy the guest notebook?', 'Your notes and files will be encrypted and uploaded to your account. The original guest copy stays on this browser.','Copy to account')) return;
+      try {
+        await cloudLogin(name,password,creating,raw);
+      } catch (error) {
+        accountError(error.status === 429 ? 'Too many requests. Please wait before trying again.' :
+          creating ? 'Unable to create this account. Check the username and network, or try logging in if signup was interrupted.' :
+          'Unable to log in. Check your username, password and connection.');
+      }
+      return;
+    }
+    const record = await readRecord('people',name);
+    if (restoreFile) {
+      if (record) return accountError('This profile already exists here. Restore in a different browser or log in instead.');
+      try { await importProfile(restoreFile,name,password); }
+      catch { accountError('Unable to restore. Check the file, original username and password, and available storage.'); }
+      return;
+    }
+    if (creating && record) return accountError('This username already exists in this browser. Log in or choose another.');
+    let raw = null;
+    if (creating && $('moveGuest').checked) {
+      raw = existingBook();
+      if (raw === null || !await ask('Move the guest notebook?',
+          'After saving an encrypted copy in this profile, the app will remove the shared guest copy from this browser. You will need this password to access it.','Move to profile')) return;
+    }
+    const salt = record?.salt || randomBytes(16);
+    const secret = await derive(password,salt);
+    const user = {name,salt,secret,revision:record?.revision || 1};
+    let notebook;
+    if (creating) {
+      notebook = await createProfile(user,raw);
+    } else {
+      if (!record) return accountError('Check your username and password, and use the browser where you signed up.');
+      try { notebook = await readBook(user,record); }
+      catch { return accountError('Could not unlock this notebook. Check your password.'); }
+    }
+    enterNotebook(user,notebook);
+  } catch (error) {
+    accountError(error.message === 'missing' ? 'A guest attachment is missing from this browser. The guest notebook was kept.' :
+      'Could not open local storage. Check your browser settings and free space, then try again.');
+  } finally {
+    authenticating = false;
+    controls.forEach(id => $(id).disabled = false);
+    $('enter').textContent = restoreFile ? 'Restore' : creating ? 'Sign up' : 'Log in';
+  }
+};
+$('logout').onclick = async () => {
+  if (fileBusy || dirty || busy) return toast('Finishing your save. Try again shortly.');
+  if (localWrite) await localWrite;
+  if (storageError && !await ask('Leave with unsaved changes?', 'Some changes could not be saved. Copy important edits before you log out.','Log out')) return;
+  if (account?.uid) {
+    const user = account;
+    account = null;
+    request('/auth/v1/logout?scope=local','POST',undefined,user.session.access_token).catch(() => {});
+  }
+  account = null;
+  token = sha = '';
+  document.body.classList.add('locked');
+  location.reload();
+};
+setMode(false);
+
 </script>
 </body>
 </html>
