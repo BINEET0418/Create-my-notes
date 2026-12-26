@@ -2,10 +2,13 @@
 // recovery without a session, so every other action verifies a live Auth user.
 const env = (key: string) => Deno.env.get(key) || '';
 const url = env('SUPABASE_URL');
-const role = env('SUPABASE_SERVICE_ROLE_KEY');
-const anon = env('SUPABASE_ANON_KEY');
-const admin = env('NOTES_ADMIN_UUID');
-const origin = env('NOTES_ORIGIN');
+const platformKey = (name: string) => JSON.parse(env(name) || '{}')?.default || '';
+const role: string = platformKey('SUPABASE_SECRET_KEYS') || env('SUPABASE_SERVICE_ROLE_KEY');
+const anon: string = platformKey('SUPABASE_PUBLISHABLE_KEYS') || env('SUPABASE_ANON_KEY');
+const origin = env('NOTES_ORIGIN') || 'https://bineet0418.github.io';
+async function serverSetting(variable: string, rpc: string) {
+  return env(variable) || await (await service('/rest/v1/rpc/'+rpc,'POST',{})).json();
+}
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const headers = {
   'Access-Control-Allow-Origin':origin,
@@ -28,7 +31,7 @@ async function hash(value: string) {
   return Array.from(bytes,n => n.toString(16).padStart(2,'0')).join('');
 }
 async function vaultKey() {
-  const key = decode(env('NOTES_WRAPPING_KEY'));
+  const key = decode(await serverSetting('NOTES_WRAPPING_KEY','notes_vault_key'));
   if (key.length !== 32) throw Error('Invalid configuration');
   return crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt']);
 }
@@ -36,9 +39,10 @@ function cipherParams(id: string,name: string,iv: Uint8Array<ArrayBuffer>) {
   return {name:'AES-GCM',iv,additionalData:text(JSON.stringify(['notebook-v1',id,name]))};
 }
 async function service(path: string,method = 'GET',data?: unknown) {
+  const headers: Record<string,string> = {apikey:role,'Content-Type':'application/json'};
+  if (!role.startsWith('sb_secret_')) headers.Authorization = 'Bearer '+role;
   const result = await fetch(url+path,{
-    method,redirect:'error',
-    headers:{apikey:role,Authorization:'Bearer '+role,'Content-Type':'application/json'},
+    method,redirect:'error',headers,
     body:data === undefined ? undefined : JSON.stringify(data)
   });
   if (!result.ok) throw Error('Backend request failed');
@@ -67,11 +71,21 @@ Deno.serve(async (req: Request) => {
   if (!origin || req.headers.get('Origin') !== origin) return deny();
   if (req.method === 'OPTIONS') return new Response(null,{status:204,headers});
   if (req.method !== 'POST' || !req.headers.get('content-type')?.startsWith('application/json')) return deny(400);
-  if (!url || !role || !anon || !uuid.test(admin) || !env('NOTES_WRAPPING_KEY')) return deny(503);
+  if (!url || !role || !anon) return deny(503);
   try {
     if (Number(req.headers.get('Content-Length')) > 4096) return deny(400);
     const body = await req.json();
     const {action,name,target} = body;
+    // Readiness never returns the admin ID, key material or account data.
+    if (action === 'status') {
+      const id = await serverSetting('NOTES_ADMIN_UUID','notes_owner_id');
+      await vaultKey();
+      return json({ready:uuid.test(id)});
+    }
+    const actor = action === 'redeem' ? null : await verifiedUser(req);
+    if (action !== 'redeem' && (!actor || !uuid.test(actor.id))) return deny(401);
+    const admin = await serverSetting('NOTES_ADMIN_UUID','notes_owner_id');
+    if (!uuid.test(admin)) return deny(503);
     if (action === 'redeem') {
       // The high-entropy single-use ticket is the only credential on this route.
       const {code,credential} = body;
@@ -88,8 +102,7 @@ Deno.serve(async (req: Request) => {
       return json({ok:true});
     }
 
-    const actor = await verifiedUser(req);
-    if (!actor || !uuid.test(actor.id)) return deny(401);
+
     if (action === 'mine') {
       const id = actor.id;
       if (id === admin || !validName(name) ||
