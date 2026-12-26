@@ -360,9 +360,125 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
   .profile-card{padding:24px 21px;border-radius:18px}
   #gateTitle{margin-top:20px}
 }
+#adminPage{min-height:100dvh;background:var(--rail);padding-bottom:42px}
+#adminPage .management-top{padding:0 max(5%,18px);height:78px;background:var(--paper);border-bottom:1px solid var(--line)}
+.management-top strong{font-size:20px;letter-spacing:-.6px}
+.shield{background:var(--accent);color:var(--paper);width:36px;height:36px;border-radius:11px}
+.admin-pill{padding:3px 9px;border-radius:7px;font-size:12px;font-weight:600;color:var(--accent);background:var(--tint)}
+#adminIntro{margin:clamp(36px,8vh,100px) auto 0;width:min(calc(100% - 30px),450px)}
+#adminPage p{margin:8px 0 14px;color:var(--text);font-size:14px}
+#adminPage label,#resetForm label,#joinForm label{display:block;margin:14px 0 6px;font-weight:600;font-size:13px}
+#adminEnter{width:100%;margin-top:12px}
+#adminPage .problem,.problem{color:var(--danger);font-size:13px}
+#dashboard{width:min(1140px,91vw);margin:30px auto}
+.admin-columns{display:grid;grid-template-columns:minmax(210px,28%) 1fr;gap:20px;align-items:start;margin-top:22px}
+.account-pane,#inspection{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+#inspection{padding:24px;overflow-wrap:anywhere}
+#inspection h2{font-size:21px}
+#accountList{margin-top:10px;overflow:auto;max-height:63vh}
+.person-row{padding:11px 12px;display:block;text-align:left;width:100%}
+.person-row span{display:block}
+.person-row small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.person-row:hover{background:var(--soft)}
+.person-row[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+#inspection .spread{flex-wrap:wrap}
+#inspection .admin-note{padding:15px 0;border-top:1px solid var(--line);margin-top:15px}
+.admin-note h3{margin:4px 0;font-size:17px}
+.admin-note small,.admin-meta{color:var(--muted);font-size:12px}
+.admin-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);margin:9px 0;font-size:14px}
+.admin-attachment{color:var(--accent);font-size:13px;padding:9px 0;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.admin-links{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:13px;color:var(--text);display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.admin-links button,.admin-links a{color:var(--accent);font-weight:550;font-size:13px;text-decoration:none;padding:4px}
+#accountForm>#managedOption{display:flex;align-items:flex-start;font-size:13px;font-weight:400;line-height:1.5}
+#managedOption input{margin-top:2px}
+#issuedCode{font-family:monospace;font-size:15px}
+@media(max-width:720px){
+  .admin-columns{grid-template-columns:1fr;gap:12px}
+  #accountList{max-height:154px}
+  #inspection{padding:16px}
+  #dashboard{margin-top:18px}
+  #adminPage .management-top{height:66px;padding:0 12px}
+  .management-top strong{font-size:16px}
+  #leaveAdmin{padding:0 10px;font-size:13px;min-height:36px}
+  .management-top .row{gap:5px}
+  .admin-pill{font-size:11px;padding:3px 6px}
+  .shield{height:30px;width:30px}
+}
+#accountCount,#managedText,#gateHint,#joinInfo,#resetInfo,#ticketHelp{overflow-wrap:anywhere}
+#accountForm>#managedOption{cursor:pointer}
+#adminPage .problem:empty,#joinError:empty,#resetError:empty{display:none}
+#joinDialog .actions,#resetDialog .actions,#ticketDialog .actions{flex-wrap:wrap;gap:8px}
+#adminPage .field,#resetDialog .field,#joinDialog .field{font-size:16px}
+
 </style>
 </head>
 <body class="locked">
+<section id="adminPage" hidden>
+  <header class="spread management-top">
+    <div class="row"><span data-i="lock" class="center shield"></span><strong>My Notes</strong><span class="admin-pill">Admin</span></div>
+    <button class="secondary" id="leaveAdmin">Back to login</button>
+  </header>
+  <div id="adminIntro" class="profile-card">
+    <h1 id="adminHeading">Admin login</h1>
+    <p id="adminScope"></p>
+    <form id="adminForm">
+      <label for="adminId">Admin username</label>
+      <input id="adminId" class="field" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40">
+      <label for="adminPassword">Admin password</label>
+      <input id="adminPassword" class="field" type="password" autocomplete="current-password" maxlength="256" required>
+      <div id="adminSetup" hidden>
+        <label for="adminRepeat">Confirm password</label>
+        <input id="adminRepeat" class="field" type="password" autocomplete="new-password" maxlength="256">
+        <p>Use at least 12 characters. Keep this password safe. There is no master reset.</p>
+      </div>
+      <p class="problem" id="adminError" role="alert"></p>
+      <button class="primary" id="adminEnter" disabled>Log in</button>
+    </form>
+  </div>
+  <div id="dashboard" hidden>
+    <div class="spread dashboard-title"><h1>Accounts</h1><button id="refreshAdmin" class="secondary">Refresh</button></div>
+    <p id="accountCount" aria-live="polite"></p>
+    <div class="admin-columns">
+      <div class="account-pane">
+        <input class="field" type="search" id="filterPeople" placeholder="Find a username" aria-label="Search accounts">
+        <div id="accountList"></div>
+      </div>
+      <section id="inspection" aria-live="polite">
+        <h2>Select an account</h2>
+        <p>Review its notes, files and task history, or issue a temporary reset code.</p>
+      </section>
+    </div>
+  </div>
+</section>
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+  <form id="resetForm">
+    <h2 id="resetTitle">Reset password</h2>
+    <p id="resetInfo"></p>
+    <label for="resetUser">Username</label><input id="resetUser" maxlength="40" class="field" autocomplete="username" autocapitalize="none" required>
+    <label for="resetCode">Reset code</label><input id="resetCode" maxlength="80" class="field" autocomplete="one-time-code" spellcheck="false" required>
+    <label for="newPass">New password</label><input id="newPass" placeholder="At least 8 characters" class="field" type="password" autocomplete="new-password" minlength="8" maxlength="256" required>
+    <label for="againPass">Confirm password</label><input id="againPass" class="field" type="password" autocomplete="new-password" required>
+    <p id="resetError" class="problem" role="alert"></p>
+    <div class="actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" id="applyReset">Reset password</button></div>
+  </form>
+</dialog>
+<dialog id="ticketDialog" aria-labelledby="issuedTitle">
+  <h2 id="issuedTitle">Single-use code</h2>
+  <p id="ticketHelp"></p>
+  <input id="issuedCode" class="field" aria-label="Single-use code" readonly>
+  <div class="actions"><button class="secondary" id="copyCode">Copy code</button><button class="primary" data-close>Close</button></div>
+</dialog>
+<dialog id="joinDialog" aria-labelledby="joinHeading">
+  <form id="joinForm">
+    <h2 id="joinHeading">Enable admin recovery?</h2>
+    <p id="joinInfo"></p>
+    <label for="joinPassword">Confirm your current password</label>
+    <input type="password" id="joinPassword" autocomplete="current-password" class="field" required>
+    <p class="problem" id="joinError" role="alert"></p>
+    <div class="actions"><button class="secondary" type="button" data-close>Cancel</button><button id="joinNow" class="primary">Enable access</button></div>
+  </form>
+</dialog>
+
 <section id="gate" aria-labelledby="gateTitle">
   <div class="profile-card">
     <div class="row profile-brand" id="profileLogo">My Notes</div>
@@ -377,10 +493,15 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
         <button type="button" id="showPassword">Show</button>
       </div>
       <label class="row" id="moveOption" hidden><input type="checkbox" id="moveGuest">Move the guest notebook into this profile</label>
+      <label class="row" id="managedOption" hidden><input type="checkbox" id="managedConsent"><span id="managedText"></span></label>
       <p id="accountError" role="alert" hidden></p>
       <button id="enter" class="primary" type="submit">Log in</button>
     </form>
     <div class="signup-line"><span id="modeHint">New here?</span> <button id="mode">Sign up</button></div>
+    <div class="admin-links">
+      <button type="button" id="forgot">Reset password</button>
+      <a href="#admin" id="adminLink">Admin</a>
+    </div>
     <div class="guest-zone">
       <button id="guest">Continue as guest</button>
       <p id="guestHint">Guest notes are visible to anyone using this browser.</p>
@@ -409,6 +530,7 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
     <div id="folders"></div>
   </nav>
   <div id="railFoot">
+    <button class="nav" id="enroll" data-i="lock" hidden>Enable admin recovery</button>
     <button class="nav" id="backup" data-i="download" hidden>Download backup</button>
     <button class="nav" id="connect" data-i="cloud"><span id="cloudLabel">Connect cloud</span></button>
     <button class="nav" id="shortcuts" data-i="keyboard">Keyboard shortcuts</button>
@@ -821,7 +943,7 @@ function checkData(obj) {
   return obj;
 }
 // The original notebook still uses localStorage. Each signed-in profile has
-// separate encrypted data and file records. No password or key is persisted.
+// separate encrypted data and file records. Passwords and unwrapped private keys stay out of storage.
 let account = null, localWrite = null, pendingBook = null, fileBusy = false;
 let dbReady;
 function openDb() {
@@ -943,20 +1065,32 @@ async function fileRecord(user,id) {
   const bytes = await res.arrayBuffer();
   return {iv:new Uint8Array(bytes.slice(0,12)),cipher:bytes.slice(12)};
 }
-async function cloudLogin(name,password,signup,raw) {
+async function loginCredential(name,password) {
   const digest = await crypto.subtle.digest('SHA-256',encode(name));
   const alias = Array.from(new Uint8Array(digest).slice(0,24),n=>n.toString(16).padStart(2,'0')).join('');
   // The hosted password verifier gets a separate credential from the vault key.
   const material = await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits']);
   const credential = await crypto.subtle.deriveBits({name:'PBKDF2',salt:encode('notes-login-v1/'+service.url+'/'+name),
     iterations:600000,hash:'SHA-256'},material,256);
+  return {email:alias+'@profiles.invalid',password:base64(credential)};
+}
+async function cloudLogin(name,password,signup,raw) {
+  if (service.managed && signup && !$('managedConsent').checked) throw Error('Consent required');
   const authPath = signup ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password';
-  const session = await (await request(authPath,'POST',{email:alias+'@profiles.invalid',password:base64(credential)})).json();
+  const session = await (await request(authPath,'POST',await loginCredential(name,password))).json();
   if (!session.access_token || !session.user?.id) throw Error('Account setup incomplete');
   const user = {name,session,uid:session.user.id,revision:0};
   const existing = await fetchBook(user);
   user.salt = existing ? existing.salt : randomBytes(16);
   user.secret = await derive(password,user.salt);
+  if (service.managed) {
+    if (!existing && !signup && !await ask('Finish managed signup?',
+      'The site administrator can read all your notes, tasks and files and issue password reset codes. Continue only if you agree.', 'Create notebook')) return;
+    const {key} = await adminCall('mine',{name,enroll:!existing},user);
+    const rawKey = bytes64(key);
+    user.login = await protect(user,rawKey,'profile-login');
+    user.secret = await bytesKey(rawKey);
+  }
   if (existing) {
     user.revision = existing.revision;
     enterNotebook(user,await readBook(user,existing));
@@ -1021,7 +1155,7 @@ function queueBook() {
         const read = store.get(user.name);
         read.onsuccess = () => {
           if (read.result?.revision !== user.revision) { conflict = true; return; }
-          store.put({book,salt:user.salt,revision:user.revision+1},user.name);
+          store.put({...read.result,book,revision:user.revision+1},user.name);
         };
       });
       if (conflict) throw Error('conflict');
@@ -1826,7 +1960,7 @@ if (['recent','old','alpha'].includes(pref('sort'))) $('sort').value = pref('sor
 // belongs exclusively to the original, shared guest notebook.
 // A portable snapshot uses the same encrypted book and file records as IndexedDB.
 // The file identifiers, names and sizes are inside the encrypted notebook.
-const backupTag = 'MYNOTES1';
+const backupTag = 'MYNOTES1', wrappedTag = 'MYNOTES2';
 let restoreFile = null;
 $('backup').onclick = async () => {
   if (!account || fileBusy) return;
@@ -1840,7 +1974,8 @@ $('backup').onclick = async () => {
     const snapshot = await readBook(user,record);
     const length = new DataView(new ArrayBuffer(4));
     length.setUint32(0,record.book.cipher.byteLength);
-    const parts = [backupTag,record.salt,length,record.book.iv,record.book.cipher];
+    const header = user.login ? [wrappedTag,record.salt,user.login.iv,user.login.cipher] : [backupTag,record.salt];
+    const parts = [...header,length,record.book.iv,record.book.cipher];
     for (const file of snapshot.notes.flatMap(n => n.files || [])) {
       const stored = await fileRecord(user,file.id);
       if (!stored || stored.cipher.byteLength !== file.size+16) throw Error();
@@ -1863,13 +1998,16 @@ async function importProfile(file,name,password) {
     offset += length;
     return file.slice(start,offset).arrayBuffer();
   }
-  if (new TextDecoder().decode(await read(8)) !== backupTag) throw Error('Invalid backup');
+  const tag = new TextDecoder().decode(await read(8));
+  if (tag !== backupTag && tag !== wrappedTag) throw Error('Invalid backup');
   const salt = new Uint8Array(await read(16));
+  const login = tag === wrappedTag ? {iv:new Uint8Array(await read(12)),cipher:await read(48)} : null;
   const size = new DataView(await read(4)).getUint32(0);
   if (size > 64*1024*1024) throw Error('Invalid backup');
   const user = {name,salt,revision:1,secret:await derive(password,salt)};
   const book = {iv:new Uint8Array(await read(12)),cipher:await read(size)};
-  const record = {salt,revision:1,book};
+  const record = {salt,revision:1,book,login};
+  await unlockProfile(user,record);
   const initial = await readBook(user,record);
   const copied = [];
   try {
@@ -1897,6 +2035,7 @@ $('restorePicker').onchange = () => {
   if (!file || authenticating) return;
   setMode(false);
   restoreFile = file;
+  $('forgot').hidden = true;
   $('gateTitle').textContent = 'Restore a backup';
   $('gateHint').textContent = 'Enter the original username and password to open this backup in a new browser. Existing profiles cannot be overwritten.';
   $('enter').textContent = 'Restore';
@@ -1941,6 +2080,7 @@ function setMode(signup) {
   } else {
     $('moveOption').lastChild.textContent = 'Move the guest notebook into this profile';
   }
+  updateNotice();
   $('guest').textContent = existing ? 'Open existing guest notebook' : 'Continue as guest';
 }
 $('scope').onclick = () => { useCloud = !useCloud; setMode(false); };
@@ -1962,7 +2102,9 @@ function enterNotebook(user,notebook) {
   $('identity').textContent = user ? user.name : 'Guest';
   $('identity').title = user ? (user.uid ? 'Cloud account · ' : 'Local profile · ')+user.name : 'Shared guest notebook';
   $('connect').hidden = !!user;
+  if (user?.uid && service.managed) $('identity').title = 'Managed cloud account · '+user.name;
   $('backup').hidden = !user;
+  configureEnrollment(user);
   document.body.classList.remove('locked');
   updateStatus();
   navigate('all');
@@ -1977,9 +2119,12 @@ $('guest').onclick = () => {
 };
 async function createProfile(user,raw) {
   const initial = raw === null ? {sections:[...defaults],notes:[]} : checkData(JSON.parse(raw));
+  const config = await readRecord('people',adminSlot);
+  if (config && (!$('managedConsent').checked || manager?.name !== config.name)) throw Error('Consent required');
+  const access = config ? await prepareManaged(user,config) : {};
   const files = initial.notes.flatMap(note => note.files || []);
   const book = await protect(user,encode(JSON.stringify(initial)),'book');
-  const record = {book,salt:user.salt,revision:1};
+  const record = {book,salt:user.salt,revision:1,...access};
   // Verify the complete encrypted copy before removing any guest data.
   const verified = await readBook(user,record);
   const copied = [];
@@ -2016,7 +2161,7 @@ $('accountForm').onsubmit = async e => {
   if (!window.crypto?.subtle || (!useCloud && !window.indexedDB)) return accountError('Profiles need HTTPS and browser storage. Please open this site over HTTPS.');
   authenticating = true;
   $('accountError').hidden = true;
-  const controls = ['enter','mode','guest','username','password','moveGuest','showPassword','restore','scope'];
+  const controls = ['managedConsent','forgot','enter','mode','guest','username','password','moveGuest','showPassword','restore','scope'];
   controls.forEach(id => $(id).disabled = true);
   $('enter').textContent = creating ? 'Creating profile…' : 'Opening notebook…';
   try {
@@ -2054,7 +2199,7 @@ $('accountForm').onsubmit = async e => {
       notebook = await createProfile(user,raw);
     } else {
       if (!record) return accountError('Check your username and password, and use the browser where you signed up.');
-      try { notebook = await readBook(user,record); }
+      try { await unlockProfile(user,record); notebook = await readBook(user,record); }
       catch { return accountError('Could not unlock this notebook. Check your password.'); }
     }
     enterNotebook(user,notebook);
@@ -2081,7 +2226,479 @@ $('logout').onclick = async () => {
   document.body.classList.add('locked');
   location.reload();
 };
-setMode(false);
+// A managed notebook has a random content key. The user and the designated
+// local administrator have separate envelopes, never copies of each other's password.
+const adminSlot = '$device-admin';
+const rsaParams = {name:'RSA-OAEP',hash:'SHA-256'};
+const bytesKey = raw => crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+const cleanName = value => value.trim().toLowerCase();
+const validName = value => /^[\p{L}\p{N}_.-]{1,40}$/u.test(value);
+const recoveryAAD = name => ({name:'RSA-OAEP',label:encode('my-notes/device/'+name)});
+let manager = null, operator = null, selected = null, people = [], attempt = 0;
+const announcements = typeof BroadcastChannel === 'function' ? new BroadcastChannel('my-notes-sessions') : null;
+if (announcements) announcements.onmessage = event => {
+  if (account && !account.uid && event.data?.name === account.name && event.data?.action === 'credentials-changed') {
+    document.body.classList.add('locked');
+    location.reload();
+  }
+};
+async function localManager(name,password,create) {
+  if (create) {
+    const pair = await crypto.subtle.generateKey({...rsaParams,modulusLength:3072,
+      publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
+    const salt = randomBytes(16);
+    const secret = await derive(password,salt);
+    const priv = await protect({name,secret},await crypto.subtle.exportKey('pkcs8',pair.privateKey),'device-admin');
+    const pub = await crypto.subtle.exportKey('spki',pair.publicKey);
+    await transaction('people','readwrite',store => store.add({name,salt,priv,pub},adminSlot));
+  }
+  const config = await readRecord('people',adminSlot);
+  if (!config || config.name !== name) throw Error('Not authorized');
+  const secret = await derive(password,config.salt);
+  const raw = await unlock({name,secret},config.priv,'device-admin');
+  const privateKey = await crypto.subtle.importKey('pkcs8',raw,rsaParams,false,['decrypt']);
+  return {name,privateKey};
+}
+async function prepareManaged(user,config) {
+  const pub = await crypto.subtle.importKey('spki',config.pub,rsaParams,false,['encrypt']);
+  const raw = randomBytes(32);
+  const login = await protect(user,raw,'profile-login');
+  const recovery = await crypto.subtle.encrypt(recoveryAAD(user.name),pub,raw);
+  user.secret = await bytesKey(raw);
+  user.login = login;
+  return {login,recovery,managedSince:Date.now()};
+}
+async function unlockProfile(user,record) {
+  if (!record.login) return;
+  user.secret = await bytesKey(await unlock(user,record.login,'profile-login'));
+  user.login = record.login;
+}
+async function adminUnwrap(name,record) {
+  if (!operator?.privateKey || !record?.recovery) throw Error('Private notebook');
+  return crypto.subtle.decrypt(recoveryAAD(name),operator.privateKey,record.recovery);
+}
+async function changeRecord(name,revision,update,files=[]) {
+  const db = await openDb();
+  return new Promise((resolve,reject) => {
+    const tx = db.transaction(['people','files'],'readwrite');
+    const store = tx.objectStore('people');
+    const read = store.get(name);
+    read.onsuccess = () => {
+      const before = read.result;
+      if (!before || before.revision !== revision || !update(before)) { tx.abort(); return; }
+      for (const [key,value] of files) tx.objectStore('files').put(value,key);
+      store.put(before,name);
+    };
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(Error('Record changed'));
+  });
+}
+async function enrollLocal(user,password) {
+  if (localWrite) await localWrite;
+  if (storageError) throw Error('Save failed');
+  const before = await fetchBook(user);
+  if (!before || before.recovery || user.revision !== before.revision) throw Error('Reload');
+  const authenticated = {name:user.name,secret:await derive(password,before.salt)};
+  await unlockProfile(authenticated,before);
+  const snapshot = await readBook(authenticated,before);
+  const salt = randomBytes(16);
+  const next = {name:user.name,salt,secret:await derive(password,salt)};
+  const access = await prepareManaged(next,await readRecord('people',adminSlot));
+  const book = await protect(next,encode(JSON.stringify(snapshot)),'book');
+  await readBook(next,{book});
+  const files = [];
+  for (const file of snapshot.notes.flatMap(n => n.files || [])) {
+    const bytes = await getFile(authenticated,file.id);
+    files.push([fileKey(next,file.id),await protect(next,bytes,'file/'+file.id)]);
+  }
+  // The old copy stays intact unless every file and the new notebook can commit.
+  await changeRecord(user.name,before.revision,record => {
+    Object.assign(record,access,{salt,book,revision:before.revision+1});
+    return true;
+  },files);
+  Object.assign(user,next,{revision:before.revision+1});
+  announcements?.postMessage({name:user.name,action:'credentials-changed'});
+}
+async function makeTicket(name) {
+  const record = await readRecord('people',name);
+  const raw = await adminUnwrap(name,record);
+  const code = base64(randomBytes(18)).replaceAll('+','-').replaceAll('/','_');
+  const salt = randomBytes(16);
+  const secret = await derive(code,salt);
+  const envelope = await protect({name,secret},raw,'one-time-reset');
+  const expires = Date.now()+15*60*1000;
+  await changeRecord(name,record.revision,before => {
+    before.ticket = {salt,envelope,expires,id:crypto.randomUUID()};
+    return true;
+  });
+  return code;
+}
+async function redeemLocal(name,code,password) {
+  const record = await readRecord('people',name);
+  const ticket = record?.ticket;
+  if (!ticket || !record.recovery || ticket.expires <= Date.now()) throw Error('Expired');
+  const key = await derive(code,ticket.salt);
+  const raw = await unlock({name,secret:key},ticket.envelope,'one-time-reset');
+  await readBook({name,secret:await bytesKey(raw)},record);
+  const salt = randomBytes(16);
+  const login = await protect({name,secret:await derive(password,salt)},raw,'profile-login');
+  await changeRecord(name,record.revision,before => {
+    if (before.ticket?.id !== ticket.id || before.ticket.expires <= Date.now()) return false;
+    delete before.ticket;
+    Object.assign(before,{login,salt,revision:before.revision+1,resetAt:Date.now()});
+    return true;
+  });
+  announcements?.postMessage({name,action:'credentials-changed'});
+}
+function updateNotice() {
+  const show = creating && (useCloud ? !!service.managed : !!manager);
+  $('managedOption').hidden = !show;
+  $('managedConsent').required = show;
+  $('managedConsent').checked = false;
+  if (!creating && !restoreFile && !useCloud) {
+    $('gateHint').textContent = manager ? 'Open a notebook on this browser. Managed profiles share access with '+manager.name+'.' : 'Open your notebook on this browser.';
+  }
+  if (show) {
+    $('gateHint').textContent = useCloud ? 'Managed account · Sync on your devices.' : 'Managed profile · This browser only.';
+    $('managedText').textContent = 'I agree that '+(useCloud ? 'the site administrator' : 'the local administrator ('+manager.name+')')+
+      ' can read all my notes, tasks and files and issue password reset codes.';
+  }
+  $('adminLink').hidden = useCloud && !service.managed;
+  $('forgot').hidden = creating || !!restoreFile || (useCloud ? !service.managed : !manager);
+  $('adminLink').href = useCloud || !service ? '#admin' : '#local-admin';
+}
+$('enroll').onclick = () => {
+  menu(false);
+  $('joinInfo').textContent = 'The local administrator ('+manager.name+') will be able to read all your current and future notes, tasks and files, and issue password reset codes. This applies to this browser only.';
+  $('joinError').textContent = '';
+  $('joinForm').reset();
+  $('joinDialog').showModal();
+};
+$('joinDialog').onclose = () => $('joinForm').reset();
+$('joinDialog').oncancel = event => { if ($('joinNow').disabled) event.preventDefault(); };
+$('joinForm').onsubmit = async e => {
+  e.preventDefault();
+  if ($('joinNow').disabled) return;
+  const cancel = $('joinForm').querySelector('[data-close]');
+  cancel.disabled = $('joinNow').disabled = true;
+  try {
+    await enrollLocal(account,$('joinPassword').value);
+    $('enroll').hidden = true;
+    $('joinDialog').close();
+    toast('Admin recovery enabled for this profile');
+  } catch {
+    $('joinError').textContent = 'No changes made. Check your password and file availability, then reload and retry.';
+  } finally {
+    $('joinPassword').value = '';
+    cancel.disabled = $('joinNow').disabled = false;
+  }
+};
+$('forgot').onclick = () => {
+  $('resetForm').reset();
+  $('resetInfo').textContent = useCloud
+    ? 'Enter the single-use code from the site administrator within 15 minutes.'
+    : manager ? 'For a managed profile, ask '+manager.name+' for a single-use code. Enter it here within 15 minutes on this browser.'
+    : 'No local administrator is set up in this browser. Only profiles enrolled before a password was lost can be reset.';
+  $('resetUser').value = $('username').value;
+  $('resetError').textContent = '';
+  $('resetDialog').showModal();
+};
+$('resetDialog').onclose = () => $('resetForm').reset();
+$('resetForm').onsubmit = async e => {
+  e.preventDefault();
+  const name = cleanName($('resetUser').value);
+  if (!validName(name)) { $('resetError').textContent = 'Enter a valid username.'; return; }
+  const code = $('resetCode').value.trim();
+  const password = $('newPass').value;
+  if (password.length < 8) { $('resetError').textContent = 'Use at least 8 characters.'; return; }
+  if (password !== $('againPass').value) { $('resetError').textContent = 'Passwords must match.'; return; }
+  if ($('applyReset').disabled) return;
+  $('applyReset').disabled = true;
+  try {
+    if (useCloud) await redeemHosted(name,code,password);
+    else await redeemLocal(name,code,password);
+    $('resetDialog').close();
+    setMode(false);
+    $('username').value = name;
+    toast('Password updated. Log in with your new password.');
+  } catch {
+    $('resetError').textContent = 'Reset unsuccessful. Check the username and code, or request a new code.';
+  } finally { $('applyReset').disabled = false; }
+};
+
+// A dedicated Supabase project may enable managed accounts. Only the Edge
+// Function decides who is an administrator. No privileged keys belong here.
+const adminPath = '/functions/v1/notes-admin';
+async function adminCall(action,options={},actor=operator) {
+  if (!service?.managed || !actor?.session) throw Error('Unavailable');
+  return (await cloudRequest(actor,adminPath,'POST',{action,...options})).json();
+}
+async function hostedAdmin(email,password) {
+  if (!service?.managed) throw Error('Unavailable');
+  const session = await (await request('/auth/v1/token?grant_type=password','POST',{email,password})).json();
+  const actor = {name:email,uid:session.user.id,session};
+  try {
+    await adminCall('authorize',{},actor);
+    return actor;
+  } catch (error) {
+    request('/auth/v1/logout?scope=local','POST',undefined,session.access_token).catch(() => {});
+    throw error;
+  }
+}
+async function openHosted(person) {
+  const {name,key,row} = await adminCall('open',{target:person.uid});
+  if (person.name !== name) throw Error('Account changed');
+  const reader = {name,uid:person.uid,secret:await bytesKey(bytes64(key))};
+  const book = row ? await readBook(reader,{book:{iv:bytes64(row.iv),cipher:bytes64(row.ciphertext)}})
+    : {sections:[...defaults],notes:[]};
+  return {reader,book};
+}
+async function hostedFile(reader,file) {
+  const response = await cloudRequest(operator,adminPath,'POST',{action:'file',target:reader.uid,file:file.id});
+  const bytes = await response.arrayBuffer();
+  return unlock(reader,{iv:new Uint8Array(bytes.slice(0,12)),cipher:bytes.slice(12)},'file/'+file.id);
+}
+async function redeemHosted(name,code,password) {
+  if (!service?.managed || !validName(name)) throw Error('Unavailable');
+  const login = await loginCredential(name,password);
+  await request(adminPath,'POST',{action:'redeem',name,code,credential:login.password});
+}
+
+const adminRoute = () => ['#admin','#local-admin'].includes(location.hash);
+function goHome() {
+  if (operator?.session) {
+    fetch(service.url+'/auth/v1/logout?scope=local',{method:'POST',keepalive:true,credentials:'omit',
+      headers:{apikey:service.publishableKey,Authorization:'Bearer '+operator.session.access_token}}).catch(() => {});
+  }
+  operator = selected = null;
+  history.replaceState(null,'',location.pathname+location.search);
+  location.reload();
+}
+window.addEventListener('hashchange',() => {
+  if (operator) { goHome(); return; }
+  if (adminRoute() || !$('adminPage').hidden) location.reload();
+});
+$('leaveAdmin').onclick = goHome;
+let adminIdle;
+function adminActivity() {
+  if (!operator) return;
+  if (operator.lastActive && Date.now()-operator.lastActive >= 600000) { goHome(); return; }
+  operator.lastActive = Date.now();
+  clearTimeout(adminIdle);
+  adminIdle = setTimeout(goHome,10*60*1000);
+}
+for (const event of ['pointerdown','keydown','scroll']) document.addEventListener(event,adminActivity,true);
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden && operator && Date.now()-operator.lastActive >= 600000) goHome();
+});
+window.addEventListener('pageshow',e => { if (e.persisted && operator) goHome(); });
+async function initAccess() {
+  const admin = adminRoute();
+  if (admin) {
+    $('gate').hidden = true;
+    $('adminPage').hidden = false;
+    $('adminScope').textContent = 'Checking access…';
+    document.title = 'Admin · My Notes';
+    useCloud = !!service && location.hash === '#admin';
+  }
+  setMode(false);
+  try {
+    manager = await readRecord('people',adminSlot);
+    if (!admin) {
+      updateNotice();
+      if (account && !account.uid && manager) configureEnrollment(account);
+      return;
+    }
+  } catch {
+    if (admin && !useCloud) $('adminScope').textContent = 'Browser storage is unavailable. Enable storage and reload.';
+    if (!admin || !useCloud) return;
+  }
+  if (useCloud) {
+    if (!service.managed) { $('adminScope').textContent = 'Cloud administration has not been enabled.'; return; }
+    $('adminId').type = 'email';
+    $('adminId').maxLength = 254;
+    document.querySelector('label[for="adminId"]').textContent = 'Admin email';
+  }
+  const setup = !useCloud && !manager;
+  $('adminSetup').hidden = !setup;
+  $('adminRepeat').required = setup;
+  $('adminHeading').textContent = setup ? 'Set up a local admin' : 'Admin login';
+  $('adminScope').textContent = useCloud ? 'Use the account authorized by the site owner. Access is verified by the server.' :
+    setup ? 'Choose separate admin credentials for this browser. Only enrolled profiles here can be opened or reset.' :
+      'Sign in with the local administrator credentials for this browser.';
+  $('adminPassword').autocomplete = setup ? 'new-password' : 'current-password';
+  $('adminPassword').minLength = setup ? 12 : 8;
+  $('adminEnter').textContent = setup ? 'Create local admin' : 'Log in';
+  $('adminEnter').disabled = false;
+}
+async function configureEnrollment(user) {
+  $('enroll').hidden = true;
+  if (user && !user.uid && manager) {
+    const record = await fetchBook(user).catch(() => null);
+    if (!record) return;
+    if (account === user) {
+      $('enroll').hidden = !!record?.recovery;
+      if (record?.recovery) $('identity').title = 'Managed by '+manager.name+' on this browser';
+    }
+  }
+}
+$('adminForm').onsubmit = async event => {
+  event.preventDefault();
+  const name = cleanName($('adminId').value);
+  const password = $('adminPassword').value;
+  const setup = !useCloud && !manager;
+  if (!useCloud && !validName(name)) { $('adminError').textContent = 'Enter a valid admin username.'; return; }
+  if (setup && password !== $('adminRepeat').value) { $('adminError').textContent = 'Passwords must match.'; return; }
+  if ($('adminEnter').disabled) return;
+  $('adminEnter').disabled = true;
+  $('adminError').textContent = '';
+  try {
+    operator = useCloud ? await hostedAdmin(name,password) : await localManager(name,password,setup);
+    $('adminForm').reset();
+    $('leaveAdmin').textContent = 'Log out';
+    $('dashboard').hidden = false;
+    $('adminIntro').hidden = true;
+    adminActivity();
+    await refreshDirectory();
+  } catch {
+    $('adminError').textContent = 'Access denied. Verify the administrator credentials and connection.';
+  } finally { $('adminEnter').disabled = false; }
+};
+async function refreshDirectory() {
+  selected = null;
+  ++attempt;
+  $('inspection').replaceChildren(el('h2','','Select an account'),el('p','','Open a managed notebook to see its contents or issue a reset code.'));
+  $('accountList').replaceChildren();
+  try {
+    if (useCloud) people = (await adminCall('list')).accounts;
+    else {
+      const names = await transaction('people','readonly',store => store.getAllKeys());
+      people = await Promise.all(names.filter(name => name !== adminSlot).map(async name => {
+        const record = await readRecord('people',name);
+        return {name,managed:!!record?.recovery,resetAt:record?.resetAt};
+      }));
+    }
+    const count = people.filter(p => p.managed).length;
+    $('accountCount').textContent = (useCloud ? 'Cloud' : 'This browser')+' · '+people.length+(people.length===1?' profile · ':' profiles · ')+count+' managed · Signed in as '+operator.name;
+    drawPeople();
+  } catch {
+    people = [];
+    $('accountCount').textContent = 'Unable to load accounts. Verify access and try again.';
+  }
+}
+$('refreshAdmin').onclick = refreshDirectory;
+$('filterPeople').oninput = drawPeople;
+function drawPeople() {
+  const query = cleanName($('filterPeople').value);
+  const matches = people.filter(p => p.name.includes(query));
+  $('accountList').replaceChildren(...matches.map(person => {
+    const button = el('button','person-row');
+    button.append(el('span','cut',person.name),el('small','',person.managed ? 'Managed' : 'Private · Not enrolled'));
+    button.setAttribute('aria-pressed',selected === person);
+    button.onclick = () => inspect(person);
+    return button;
+  }));
+  if (!matches.length) $('accountList').append(el('p','',people.length ? 'No matching usernames.' : 'No accounts yet.'));
+}
+function renderAdminNote(note,reader) {
+  const panel = el('article','admin-note');
+  panel.append(el('small','',[note.section,note.star ? 'Favorite' : '',note.done ? (validTime(note.completedAt) ? 'Completed '+endFormat.format(note.completedAt) : 'Completed') : '',
+    note.updated && validTime(note.updated) ? 'Updated '+new Date(note.updated).toLocaleString() : ''].filter(Boolean).join(' · ')));
+  panel.append(el('h3','',note.title || 'Untitled note'));
+  if (note.description) panel.append(el('div','admin-text',note.description));
+  if (isChecklist(note)) {
+    for (const t of readTasks(note).filter(t => t.text.trim())) {
+      const line = el('div','row');
+      const box = el('input','');
+      box.type = 'checkbox'; box.checked = t.checked; box.disabled = true;
+      const end = el('time','task-date');
+      showEnd(end,t.checked,t.completedAt,true);
+      line.append(box,el('span','grow',t.text),end);
+      panel.append(line);
+    }
+  } else panel.append(el('div','admin-text',note.body));
+  for (const file of note.files || []) {
+    const link = el('button','admin-attachment');
+    link.append(icon('download'),el('span','',file.name+' · '+fileSize(file.size)));
+    link.onclick = async () => {
+      const target = selected;
+      link.disabled = true;
+      try {
+        const bytes = useCloud ? await hostedFile(reader,file) : await getFile(reader,file.id);
+        if (operator && selected === target) downloadBlob(new Blob([bytes],{type:'application/octet-stream'}),file.name);
+      } catch { toast('File unavailable. Refresh and try again.'); }
+      finally { link.disabled = false; }
+    };
+    const block = el('div','');
+    block.append(link);
+    panel.append(block);
+  }
+  return panel;
+}
+async function inspect(person) {
+  const serial = ++attempt;
+  selected = person;
+  drawPeople();
+  const pane = $('inspection');
+  pane.replaceChildren(el('h2','',person.name));
+  if (!person.managed) {
+    pane.append(el('p','','Private profile. Its owner must log in and select Enable admin recovery in the sidebar before the administrator can access this notebook.'));
+    return;
+  }
+  try {
+    let reader,book;
+    if (useCloud) ({reader,book} = await openHosted(person));
+    else {
+      const record = await readRecord('people',person.name);
+      reader = {name:person.name,secret:await bytesKey(await adminUnwrap(person.name,record))};
+      book = await readBook(reader,record);
+    }
+    if (serial !== attempt || !operator) return;
+    const top = el('div','spread');
+    const issue = el('button','primary','Issue reset code');
+    issue.onclick = () => issueCode(person,issue);
+    top.append(el('h2','',person.name),issue);
+    const files = book.notes.reduce((n,note) => n+(note.files?.length || 0),0);
+    const meta = el('p','',book.notes.length+(book.notes.length===1?' note':' notes')+' · '+files+(files===1?' file':' files')+' · Read only');
+    const section = el('div','admin-meta',book.sections.join(' · '));
+    const filter = el('input','field');
+    filter.type = 'search';
+    filter.placeholder = 'Find a note or file';
+    filter.setAttribute('aria-label','Search this notebook');
+    const list = el('div','');
+    function draw() {
+      const q = cleanName(filter.value);
+      const results = book.notes.filter(n => searchText(n).includes(q) || n.section.toLowerCase().includes(q));
+      list.replaceChildren(...results.map(n => renderAdminNote(n,reader)));
+      if (!results.length) list.append(el('p','',q ? 'No matching notes.' : 'This notebook is empty.'));
+    }
+    filter.oninput = draw;
+    pane.replaceChildren(top,meta,filter,el('p','admin-meta','Sections'),section,list);
+    if (person.resetAt) pane.insertBefore(el('p','admin-meta','Last password reset · '+new Date(person.resetAt).toLocaleString()),filter);
+    draw();
+  } catch {
+    if (serial === attempt) pane.append(el('p','problem','Cannot open this notebook. Check access and refresh.'));
+  }
+}
+async function issueCode(person,button) {
+  if (!await ask('Issue a reset code for '+person.name+'?', 'Verify their identity first. Older codes will stop working. Their current password remains active until the new code is used.', 'Issue code')) return;
+  button.disabled = true;
+  try {
+    const code = useCloud ? (await adminCall('issue',{target:person.uid})).code : await makeTicket(person.name);
+    if (!operator) return;
+    $('ticketHelp').textContent = 'Share privately with '+person.name+'. Expires in 15 minutes. Use Reset password on the login screen.';
+    $('issuedCode').value = code;
+    $('ticketDialog').showModal();
+    $('issuedCode').select();
+  } catch { toast('Code could not be issued. Refresh and try again.'); }
+  finally { button.disabled = false; }
+}
+$('ticketDialog').onclose = () => { $('issuedCode').value = ''; $('copyCode').textContent = 'Copy code'; };
+$('copyCode').onclick = async () => {
+  try { await navigator.clipboard.writeText($('issuedCode').value); $('copyCode').textContent = 'Copied'; }
+  catch { $('issuedCode').select(); $('copyCode').textContent = 'Copy selected text'; }
+};
+initAccess();
 
 </script>
 </body>

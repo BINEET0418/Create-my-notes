@@ -9,7 +9,18 @@ Keep daily notes, project files and to-dos in a single-page notebook. The defaul
 - **Sign up** with a username and a unique password of at least eight characters. Each local profile has a separate encrypted notebook and attachments. Sign in again after a refresh. Use **Log out** in the sidebar when finished.
 - **Open existing guest notebook** opens notes from older versions on this browser. Guest notes are shared by anyone with access to this browser profile. At signup, you can choose to move the guest notebook to your encrypted profile. Confirm this only if you own it. The original local guest copy is removed after the new copy is saved. This does not change previous GitHub backups.
 - **Download backup** saves an encrypted `.mynotes` file with your notes and attachments. Choose **Restore encrypted backup** on another browser's login screen, select the file and enter the original username and password. Restore creates a new local profile without overwriting existing ones. It is a snapshot. Later edits stay separate.
-- **Keep your password and a current backup.** There is no password reset and no recovery if local browser data is cleared without a backup. A local profile only works in the same browser until you transfer a backup. The optional hosted account setup is described below.
+- **Keep your password and a current backup.** Only previously enrolled profiles can reset passwords. Clearing browser data can permanently erase local notes and the local administrator account. A local profile only works in the same browser until you transfer a backup. The optional hosted account setup is described below.
+
+## Admin and password recovery
+
+[Open the admin page](https://bineet0418.github.io/Create-my-notes/#admin) or choose **Admin** on the login screen.
+
+1. For the default local version, set up your admin username and a unique password of at least 12 characters **on a trusted browser**. The first person to do this becomes the administrator of that browser profile only. There is no default password or master reset. Save these credentials securely.
+2. New users in this browser must agree to admin access at signup. Existing profiles remain private until the owner logs in, selects **Enable admin recovery** in the sidebar and confirms their current password. A forgotten password from before enrollment cannot be recovered. Guest notes are separate.
+3. Choose a managed username to browse sections, search notes, read project descriptions, check individual task dates or download attachments. The notebook view is read-only. Treat attachments as untrusted files. Log out when finished. The page also locks after 10 minutes of inactivity.
+4. Verify who is requesting recovery. Choose **Issue reset code**, confirm and send the code privately. It expires after 15 minutes and replaces any previous code. On the normal login screen, the user selects **Reset password**, enters the username, code and a new password twice, then logs in again. For a local profile, do this in the same browser. The admin never sees the original password.
+
+**What enrollment means.** An administrator can read all your current and future notes and files and can take control of your account through a reset. Only enroll with someone you trust. Local admin access uses a separate encrypted private key. The browser stores a copy of the notebook key encrypted for that admin. Clearing site data removes this local setup. Backups require the password in use when they were downloaded. Restoring a backup creates a separate private profile. Enroll it again if needed.
 
 ## Projects and sections
 
@@ -67,6 +78,18 @@ The default page has no configured account server. The optional client uses Supa
 5. Hosted accounts refresh on focus and periodically while the editor is closed. Finish edits on one device and wait for **Cloud saved** before switching. A conflict pauses saving rather than replacing newer edits. Copy pending edits before reloading.
 
 Local profiles remain separate from hosted accounts. Backup restoration always uses local profiles. Use the browser-profile option to reach your earlier local notebooks when hosted accounts are enabled.
+
+### Optional site-wide admin
+
+Use a **new dedicated project** for managed accounts. The default page works locally with no server traffic for profiles. A separate hosted installation without the managed setting continues to use password-only private notebooks. Existing local profiles and their contents are never uploaded automatically.
+
+1. Complete steps 1–2 in **Optional multi-device accounts**. Apply [the admin migration](supabase/migrations/202612270002_managed_admin.sql). The managed directory, reset codes and audit entries are restricted to the server. Use a dedicated Supabase Auth account with a real admin email and a strong password. Create and confirm this account in the project before opening signup to others. Record its user UUID.
+2. In the project's Edge Function secrets, set `NOTES_ADMIN_UUID` to that UUID. Set `NOTES_ORIGIN` to the exact frontend origin, for example `https://bineet0418.github.io`, with no path or trailing slash. Set `NOTES_WRAPPING_KEY` to 32 random bytes encoded as base64, generated privately with `openssl rand -base64 32`. Back up this secret securely. Losing it or replacing it without re-encrypting the stored keys makes managed notebooks unreadable. Never commit the secret or put it in the browser. The function also needs the platform-provided `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Deploy [notes-admin](supabase/functions/notes-admin/index.ts) to the dedicated project with `supabase functions deploy notes-admin --no-verify-jwt --project-ref YOUR_PROJECT_REF`. The reset form needs access before login. The function validates a one-time code for redemption and checks the bearer token with Auth on every other request. Only the configured admin UUID may list accounts, open other notebooks, download other files or issue codes. Protect this service with request rate limits. Keep the origin free of untrusted scripts.
+4. Set `service` in [index.html](index.html) to an object with `url`, `publishableKey` and `managed: true`. Open `#admin` with the dedicated admin email and password. Users still sign up with only a username, password and acknowledgement of admin access. The local admin remains separate at `#local-admin`.
+5. Before general use, test two accounts in different browsers. Verify that a regular user cannot call admin operations, that a reset code works only once for the correct user, and that earlier files download after the reset. Restrict who can access the database and Edge secrets. Review `notes_admin_events` for server activity. Each entry records the action, time and account identifiers. Entries indicate access requests and can precede a failed operation.
+
+Managed notebooks use a random key per account, protected on the server with the wrapping secret. The service and authorized admin can access notebook contents. A password reset retains the notebook key. Old downloads and previously opened copies cannot be recalled. If password replacement fails after a code was consumed, issue a new code.
 
 ## Optional GitHub sync for your own copy
 
