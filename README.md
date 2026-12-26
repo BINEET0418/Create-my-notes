@@ -7,9 +7,17 @@ Keep daily notes, project decisions and to-dos in a single HTML file. The app sa
 ## Using the notebook
 
 - Select **New note** or press **N**. On a phone, tap the purple **+**. Edits save as you type. Use **Done** to return to your notes.
-- **Quick start** includes a blank note, daily journal, task list and meeting notes. Click the heading to collapse it. In a task list, press Enter to add another item. You can also check off tasks from a note card.
+- **Quick start** includes a blank note, daily journal, task list and meeting notes. Click the heading to collapse it. Select **Task list** or choose the **To-Do** section in any note to open a checklist.
 - Use the sidebar to browse sections, favorites and completed notes. On smaller screens, open the menu at the top left. Use the **+** beside **Sections** to add a section. Change a note’s section in the editor.
 - Search across sections with **Ctrl K** or **⌘ K**. Press **Esc** to close the editor or clear search. The moon or sun switches themes. The browser remembers your theme, layout and sorting choices.
+
+## Tracking a to-do
+
+- Use **To-Do → New note**, name the list and type one task per line. Press **Enter**, select **Add task**, or paste several lines. Empty rows do not count towards progress.
+- Check a task in the editor or on its note card. Each checked task shows its completion date. The progress bar shows how many tasks you have finished. Open the note to see the full list.
+- Finish every task to put the list in **Completed** automatically. The list records its own completion date. **Done** just closes the editor.
+- Uncheck a task or add a new unfinished task to reopen the list. Other tasks keep their dates. When you finish the list again, it records the new completion date.
+- Existing text in **To-Do** appears as separate rows. Previously completed tasks without a recorded date show **Completed** until you uncheck and complete them again.
 
 ## Run locally
 

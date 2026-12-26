@@ -134,9 +134,26 @@ select{background:var(--paper);border:1px solid var(--line);border-radius:9px;he
 .star[aria-pressed=true]{color:var(--star)}
 .star[aria-pressed=true] .icon{fill:#ffca59}
 .preview{color:var(--text);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:4.65em;line-height:1.55;margin:8px 0 22px}
-.task-preview{white-space:normal}
+.task-preview{white-space:normal;display:block;margin-bottom:13px}
+.task-preview .task-row{min-height:28px}
+.task-date,.list-end{color:#18725b;font-size:12px;font-weight:550;white-space:nowrap}
+.dark .task-date,.dark .list-end{color:#79dfbf}
+.task-preview .task-date{margin-left:auto;font-size:11px}
+.task-progress{font-size:13px;color:var(--text);font-weight:550}
+.task-progress .spread{flex-wrap:wrap;gap:4px 12px}
+.task-progress .list-end{gap:5px}
+.list-end .icon{width:16px;height:16px}
+.task-progress progress{width:100%;height:5px;border:none;display:block;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;accent-color:var(--fill);--fill:var(--accent)}
+.task-progress.complete progress{--fill:#369c80}
+.task-progress progress::-webkit-progress-bar{background:var(--line)}
+.task-progress progress::-webkit-progress-value{background:var(--fill);border-radius:9px}
+.task-progress progress::-moz-progress-bar{background:var(--fill);border-radius:9px}
+.note .task-progress{margin:0 0 15px;font-size:12px}
+.note .task-progress progress{height:4px}
+#taskStatus{padding:0 30px 12px}
+#taskHint{color:var(--muted);font-size:13px}
 .task-row{display:flex;align-items:center;gap:8px}
-.task-row input{position:relative;margin-left:1px;width:15px;height:15px}
+.task-row input{position:relative;margin-left:2px;width:17px;height:17px}
 .task-row input:checked+span{color:var(--muted);text-decoration:line-through}
 .list .task-row:not(:first-child){display:none}
 .note.done .open{text-decoration:line-through;color:var(--muted)}
@@ -173,10 +190,15 @@ dialog p{color:var(--text);font-size:14px;margin:10px 0 14px;overflow-wrap:anywh
 #body,#tasks{padding:4px 30px 18px;resize:none;line-height:1.75;font-size:16px;overflow-y:auto}
 #tasks{list-style:none;margin:0}
 input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;flex:none}
-#tasks li{min-height:42px;border-bottom:1px solid var(--line)}
-#tasks input[type=text]{padding:5px;outline:none}
+#tasks li{min-height:51px;border-bottom:1px solid var(--line);gap:12px;padding:4px 0}
+#tasks input[type=checkbox]{width:19px;height:19px}
+#tasks input[type=checkbox]:disabled{cursor:default}
+#tasks .task-field{display:flex;align-items:center;gap:8px}
+#tasks .task-field input{width:100%;min-width:0;flex:1}
+#tasks .task-date{padding:2px 8px;background:var(--green);border-radius:7px}
+#tasks input[type=text]{padding:5px 0;outline:none}
 #tasks li:focus-within{border-color:var(--accent)}
-#tasks input:checked+input{text-decoration:line-through;color:var(--muted)}
+#tasks input:checked+.task-field input{text-decoration:line-through;color:var(--muted)}
 #addTask{padding:8px 0;color:var(--accent);font-size:14px}
 .editor-footer{border-top:1px solid var(--line);padding:15px 24px;font-size:14px;color:var(--text)}
 .editor-footer label{cursor:pointer}
@@ -254,6 +276,10 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;
   #section{max-width:50%}
   #title{padding:20px 18px 12px;font-size:24px}
   #body,#tasks{padding:0 18px}
+  #taskStatus{padding:0 18px 12px}
+  #tasks .task-field{display:block}
+  #tasks .task-date{display:block;width:fit-content;margin-bottom:4px;line-height:1.6}
+  #taskHint{display:none}
   .editor-footer{padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
   #saving{margin:0}
   .field,.search input{font-size:16px}
@@ -482,12 +508,14 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;
   </div>
   <input id="title" placeholder="Note title" aria-label="Note title" autocomplete="off" autofocus>
   <textarea class="grow" id="body" placeholder="Start writing..." aria-label="Note text"></textarea>
+  <div id="taskStatus" class="task-progress" role="status" aria-live="polite" hidden></div>
   <div class="grow" id="tasks" hidden>
     <ul id="items" style="padding:0;margin:0"></ul>
     <button id="addTask" data-i="plus">Add task</button>
   </div>
   <div class="editor-footer row">
-    <label class="row"><input type="checkbox" id="done">Completed</label>
+    <label class="row" id="manualDone"><input type="checkbox" id="done">Completed</label>
+    <span id="taskHint" hidden>Press Enter to add a task</span>
     <span class="grow" id="saving"></span>
     <button id="finish" class="primary">Done</button>
   </div>
@@ -580,11 +608,93 @@ let view = 'all', folder = '', current = null, draft = false, checklist = false;
 let token = '', sha = '', dirty = false, busy = false, timer, toastTimer;
 let blocked = false, storageError = '', syncError = '';
 
+// To-Do is a checklist even when created through New note or the section picker.
+function isChecklist(note) {
+  return note.kind === 'tasks' || note.section === defaults[2];
+}
+function readTasks(note) {
+  return note.body.split(/\r?\n/).map((line,i) => {
+    const mark = line.match(/^- \[([xX ])\] /);
+    const text = mark ? line.slice(mark[0].length) : line;
+    const checked = !!text.trim() && (mark ? mark[1] !== ' ' : !!note.done);
+    const date = note.taskCompletedAt?.[i];
+    return {text,checked,completedAt:checked && validTime(date) ? date : null};
+  });
+}
+function validTime(value) {
+  return Number.isFinite(value) && !isNaN(new Date(value));
+}
+function taskCounts(rows) {
+  const tasks = rows.filter(t => t.text.trim());
+  const count = tasks.filter(t => t.checked).length;
+  return {total:tasks.length,count,complete:tasks.length > 0 && count === tasks.length};
+}
+function setCompletion(task,checked,now) {
+  task.checked = checked && !!task.text.trim();
+  task.completedAt = task.checked ? now : null;
+}
+// Keep the existing searchable Markdown body. Dates travel with the rows during
+// edits, then serialize in that same order for local storage and cloud sync.
+function writeTasks(note,rows,now) {
+  const {complete} = taskCounts(rows);
+  note.body = rows.map(t => (t.checked ? '- [x] ' : '- [ ] ')+t.text).join('\n');
+  note.taskCompletedAt = rows.map(t => t.completedAt);
+  if (!complete) note.completedAt = null;
+  else if (!note.done) note.completedAt = now;
+  note.done = complete;
+}
+const endFormat = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function showEnd(element,checked,when,compact=false) {
+  element.hidden = !checked;
+  if (!checked) {
+    element.textContent = element.title = '';
+    element.removeAttribute('datetime');
+    return;
+  }
+  if (!validTime(when)) {
+    // Legacy check marks predate date tracking. Never invent a completion date.
+    element.textContent = 'Completed';
+    element.title = 'Completion date unavailable';
+    element.removeAttribute('datetime');
+    return;
+  }
+  const date = new Date(when);
+  element.dateTime = date.toISOString();
+  element.textContent = (compact ? '' : 'Completed ')+endFormat.format(date);
+  element.title = 'Completed '+date.toLocaleString();
+}
+function showProgress(area,rows,note) {
+  const {total,count,complete} = taskCounts(rows);
+  const key = [total,count,note.completedAt].join('/');
+  if (area.dataset.state === key) return;
+  area.dataset.state = key;
+  area.classList.toggle('complete',complete);
+  const caption = el('div','spread');
+  const label = total ? count+' of '+total+' completed' : 'No tasks yet';
+  caption.append(el('span','',label));
+  if (complete) {
+    const badge = el('span','row list-end');
+    const end = el('time','');
+    showEnd(end,true,note.completedAt);
+    badge.append(icon('done'),end);
+    caption.append(badge);
+  }
+  const progress = el('progress','');
+  progress.max = total || 1;
+  progress.value = count;
+  progress.setAttribute('aria-label','Task progress');
+  area.replaceChildren(caption,progress);
+}
 function checkData(obj) {
   if (!Array.isArray(obj?.sections) || !obj.sections.length ||
       !obj.sections.every(s => typeof s === 'string') || !Array.isArray(obj.notes) ||
       !obj.notes.every(n => n && typeof n.title === 'string' && typeof n.body === 'string' && typeof n.section === 'string')) {
     throw Error('Invalid notebook format');
+  }
+  for (const n of obj.notes) {
+    if (!isChecklist(n)) continue;
+    n.done = taskCounts(readTasks(n)).complete;
+    if (!n.done || !validTime(n.completedAt)) n.completedAt = null;
   }
   return obj;
 }
@@ -799,26 +909,34 @@ function card(n) {
   star.onclick = () => toggleStar(n,star);
   row.append(open,star);
   const preview = el('div','preview',n.body.trim().slice(0,500) || 'No text yet');
-  if (n.kind === 'tasks') {
-    const lines = n.body.split('\n');
+  article.append(row,preview);
+  if (isChecklist(n)) {
+    const rows = readTasks(n);
+    const visible = rows.filter(t => t.text.trim());
     preview.classList.add('task-preview');
-    preview.replaceChildren(...lines.slice(0,3).map((line,i) => {
+    preview.replaceChildren(...visible.slice(0,5).map(t => {
       const task = el('div','task-row');
       const box = el('input','');
       box.type = 'checkbox';
-      box.checked = line.startsWith('- [x] ');
-      const label = line.replace(/^- \[[ x]\] /,'');
-      box.setAttribute('aria-label',label || 'Task '+(i+1));
+      box.checked = t.checked;
+      box.setAttribute('aria-label',t.text);
       box.onchange = () => {
-        lines[i] = (box.checked ? '- [x] ' : '- [ ] ')+label;
-        n.body = lines.join('\n');
-        n.updated = Date.now();
+        const now = Date.now();
+        setCompletion(t,box.checked,now);
+        writeTasks(n,rows,now);
+        n.updated = now;
         save();
         render();
       };
-      task.append(box,el('span','cut',label || 'Empty task'));
+      const date = el('time','task-date');
+      showEnd(date,t.checked,t.completedAt,true);
+      task.append(box,el('span','cut grow',t.text),date);
       return task;
     }));
+    if (!visible.length) preview.textContent = 'Add your first task';
+    const status = el('div','task-progress');
+    showProgress(status,rows,n);
+    article.append(status);
   }
   const meta = el('div','meta row');
   const tag = el('span','tag row');
@@ -832,7 +950,7 @@ function card(n) {
     done.append(icon('done'));
     meta.append(done);
   }
-  if (n.updated) {
+  if (n.updated && !(isChecklist(n) && n.done)) {
     const date = new Date(n.updated);
     const today = new Date();
     const label = date.toDateString() === today.toDateString() ? 'Today' :
@@ -841,7 +959,7 @@ function card(n) {
     time.title = date.toLocaleString();
     meta.append(time);
   }
-  article.append(row,preview,meta);
+  article.append(meta);
   return article;
 }
 function renderNav() {
@@ -930,26 +1048,44 @@ function createNote(kind='blank') {
   const section = view === 'folder' ? folder : data.sections[template[2]] || data.sections[0];
   openEditor({title:template[0],body:template[1],section,done:false,kind,star:view === 'star'},true);
 }
-function addTask(line='- [ ] ') {
+function addTask(task={text:'',checked:false,completedAt:null}) {
   const item = el('li','row');
+  item.task = task;
   const box = el('input','');
   box.type = 'checkbox';
-  box.checked = line.startsWith('- [x] ');
-  box.setAttribute('aria-label','Task completed');
-  box.onchange = edit;
-  const input = el('input','grow');
+  const field = el('div','grow task-field');
+  const input = el('input','');
   input.type = 'text';
   input.placeholder = 'Add a task...';
   input.setAttribute('aria-label','Task');
-  input.value = line.replace(/^- \[[ x]\] /,'');
-  input.oninput = edit;
+  input.value = task.text;
+  const date = el('time','task-date');
   const remove = el('button','icon-btn');
-  remove.setAttribute('aria-label','Remove task');
   remove.append(icon('x'));
+  function refresh() {
+    const label = task.text.trim();
+    box.checked = task.checked;
+    box.disabled = !label;
+    box.setAttribute('aria-label','Complete '+(label || 'task'));
+    remove.setAttribute('aria-label','Remove '+(label || 'task'));
+    showEnd(date,task.checked,task.completedAt);
+  }
+  box.onchange = () => {
+    const now = Date.now();
+    setCompletion(task,box.checked,now);
+    refresh();
+    edit(now);
+  };
+  input.oninput = () => {
+    task.text = input.value;
+    if (!task.text.trim()) setCompletion(task,false);
+    refresh();
+    edit();
+  };
   remove.onclick = () => {
     const next = item.nextElementSibling || item.previousElementSibling;
     item.remove();
-    (next ? next.children[1] : addTask()).focus();
+    (next ? next.querySelector('input[type=text]') : addTask()).focus();
     edit();
   };
   input.onkeydown = e => {
@@ -957,53 +1093,89 @@ function addTask(line='- [ ] ') {
     if (e.key === 'Enter') {
       e.preventDefault();
       const added = addTask();
-      item.after(added.parentNode);
+      item.after(added.closest('li'));
       added.focus();
     } else if (e.key === 'Backspace' && !input.value && item.previousElementSibling) {
       e.preventDefault();
       remove.click();
     }
   };
-  item.append(box,input,remove);
+  input.onpaste = e => {
+    const lines = e.clipboardData?.getData('text/plain').split(/\r\n?|\n/);
+    if (!lines || lines.length < 2) return;
+    e.preventDefault();
+    const suffix = input.value.slice(input.selectionEnd);
+    task.text = input.value = input.value.slice(0,input.selectionStart)+lines.shift();
+    if (!task.text.trim()) setCompletion(task,false);
+    refresh();
+    lines[lines.length-1] += suffix;
+    let last = input;
+    for (const text of lines) {
+      if (!text.trim()) continue;
+      const added = addTask({text,checked:false,completedAt:null});
+      last.closest('li').after(added.closest('li'));
+      last = added;
+    }
+    last.focus();
+    edit();
+  };
+  refresh();
+  field.append(input,date);
+  item.append(box,field,remove);
   $('items').append(item);
   return input;
 }
 $('addTask').onclick = () => addTask().focus();
+function firstTask() {
+  return $('items').querySelector('input[type=text]');
+}
+function displayBody() {
+  checklist = isChecklist(current);
+  $('body').hidden = $('manualDone').hidden = checklist;
+  $('tasks').hidden = $('taskStatus').hidden = $('taskHint').hidden = !checklist;
+  $('items').replaceChildren();
+  if (checklist) {
+    const rows = readTasks(current);
+    rows.forEach(task => addTask(task));
+    showProgress($('taskStatus'),rows,current);
+  } else {
+    $('body').value = current.body;
+    $('done').checked = !!current.done;
+  }
+}
 function openEditor(n,isNew=false) {
   current = n;
   draft = isNew;
-  checklist = n.kind === 'tasks';
   const sections = [...new Set([...data.sections,n.section])];
   $('section').replaceChildren(...sections.map(s => new Option(s,s)));
   $('section').value = n.section;
   $('title').value = n.title;
-  $('body').value = n.body;
-  $('done').checked = !!n.done;
   $('favorite').setAttribute('aria-pressed',!!n.star);
-  $('body').hidden = checklist;
-  $('tasks').hidden = !checklist;
   $('delete').hidden = draft;
-  $('items').replaceChildren();
-  if (checklist) n.body.split('\n').forEach(line => addTask(line));
+  displayBody();
   updateStatus();
   if (draft && !storageError) $('saving').textContent = 'New note';
   $('editor').showModal();
   $('tasks').scrollTop = $('body').scrollTop = 0;
   if (!isNew || n.kind === 'blank') $('title').focus();
-  else if (checklist) $('items').firstChild.children[1].focus();
+  else if (checklist) firstTask().focus();
   else {
     $('body').focus();
     const pos = n.body.indexOf('\n')+1;
     $('body').setSelectionRange(pos,pos);
   }
 }
-function edit() {
+function edit(now=Date.now()) {
   current.title = $('title').value;
-  current.body = checklist ? Array.from($('items').children,item =>
-    (item.children[0].checked ? '- [x] ' : '- [ ] ')+item.children[1].value).join('\n') : $('body').value;
-  current.done = $('done').checked;
-  current.section = $('section').value;
-  current.updated = Date.now();
+  if (checklist) {
+    const rows = Array.from($('items').children,item => item.task);
+    writeTasks(current,rows,now);
+    showProgress($('taskStatus'),rows,current);
+  } else {
+    current.body = $('body').value;
+    current.done = $('done').checked;
+  }
+  current.updated = now;
   if (draft) {
     data.notes.unshift(current);
     draft = false;
@@ -1011,11 +1183,26 @@ function edit() {
   }
   save();
 }
-$('title').oninput = $('body').oninput = $('section').onchange = $('done').onchange = edit;
+$('title').oninput = $('body').oninput = $('done').onchange = () => edit();
+$('section').onchange = () => {
+  current.section = $('section').value;
+  if (checklist && !isChecklist(current)) {
+    const rows = Array.from($('items').children,item => item.task);
+    // Preserve checked tasks and dates if a list is moved to another folder.
+    if (rows.some(t => t.checked)) current.kind = 'tasks';
+    else {
+      current.body = rows.map(t => t.text).join('\n');
+      delete current.taskCompletedAt;
+      delete current.completedAt;
+    }
+  }
+  if (checklist !== isChecklist(current)) displayBody();
+  edit();
+};
 $('title').onkeydown = e => {
   if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.isComposing) {
     e.preventDefault();
-    (checklist ? $('items').firstChild.children[1] : $('body')).focus();
+    (checklist ? firstTask() : $('body')).focus();
   }
 };
 $('favorite').onclick = () => toggleStar(current,$('favorite'));
