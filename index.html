@@ -410,6 +410,13 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
 #joinDialog .actions,#resetDialog .actions,#ticketDialog .actions{flex-wrap:wrap;gap:8px}
 #adminPage .field,#resetDialog .field,#joinDialog .field{font-size:16px}
 
+#copyForm>label{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}
+#copyForm #copyConsent{display:flex;align-items:flex-start;font-weight:400;line-height:1.5}
+#copyConsent input{margin-top:3px}
+#copyDialog .field{font-size:16px}
+#copyDialog .actions{flex-wrap:wrap;gap:8px}
+#copyInfo,#copyMessage{overflow-wrap:anywhere}
+#copyMessage{color:var(--accent);font-size:13px}
 </style>
 </head>
 <body class="locked">
@@ -450,6 +457,19 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
     </div>
   </div>
 </section>
+<dialog id="copyDialog" aria-labelledby="copyHeading">
+  <form id="copyForm">
+    <h2 id="copyHeading">Import browser notes</h2>
+    <p id="copyInfo"></p>
+    <label for="copyUser">Local username</label>
+    <input class="field" id="copyUser" required maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="copyPassword">Local password</label>
+    <input class="field" id="copyPassword" type="password" required autocomplete="current-password" maxlength="256">
+    <label class="row" id="copyConsent"><input id="copyAgree" type="checkbox" required> I agree that the site admin can read the imported notes, tasks and files.</label>
+    <p id="copyMessage" role="status" aria-live="polite"></p>
+    <div class="actions"><button type="button" class="secondary" data-close>Cancel</button><button class="primary" id="copyNow">Copy to cloud</button></div>
+  </form>
+</dialog>
 <dialog id="resetDialog" aria-labelledby="resetTitle">
   <form id="resetForm">
     <h2 id="resetTitle">Reset password</h2>
@@ -530,6 +550,7 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
     <div id="folders"></div>
   </nav>
   <div id="railFoot">
+    <button class="nav" id="copyProfile" data-i="cloud" hidden>Import browser notes</button>
     <button class="nav" id="enroll" data-i="lock" hidden>Enable admin recovery</button>
     <button class="nav" id="backup" data-i="download" hidden>Download backup</button>
     <button class="nav" id="connect" data-i="cloud"><span id="cloudLabel">Connect cloud</span></button>
@@ -991,7 +1012,11 @@ async function readBook(user,record) {
 }
 // Set only after provisioning the owner's Supabase project and testing its policies.
 // This is a browser client. Never place a service-role key or admin secret here.
-const service = null;
+const service = {
+  url:'https://nlqmihdzefomokavtatt.supabase.co',
+  publishableKey:'sb_publishable_GGpPdtpbcqSiquW2zSYKTw__sCw5mll',
+  managed:true
+};
 let useCloud = !!service;
 const bucketPath = '/storage/v1/object/my-notes-files';
 function base64(bytes) {
@@ -1076,6 +1101,10 @@ async function loginCredential(name,password) {
 }
 async function cloudLogin(name,password,signup,raw) {
   if (service.managed && signup && !$('managedConsent').checked) throw Error('Consent required');
+  if (service.managed && signup) {
+    const status = await (await request(adminPath,'POST',{action:'status'})).json();
+    if (!status.ready) throw Error('setup-pending');
+  }
   const authPath = signup ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password';
   const session = await (await request(authPath,'POST',await loginCredential(name,password))).json();
   if (!session.access_token || !session.user?.id) throw Error('Account setup incomplete');
@@ -1103,6 +1132,79 @@ async function cloudLogin(name,password,signup,raw) {
   await saveRemote(user,await protect(user,encode(JSON.stringify(initial)),'book'),true);
   enterNotebook(user,initial);
 }
+function canImport() {
+  return !!(account?.uid && service?.managed && !data.notes.length &&
+    JSON.stringify(data.sections) === JSON.stringify(defaults));
+}
+$('copyProfile').onclick = () => {
+  if (!canImport()) return;
+  menu(false);
+  $('copyForm').reset();
+  $('copyMessage').textContent = '';
+  $('copyUser').value = account.name;
+  $('copyInfo').textContent = 'Copy all notes and files from a profile on this browser into the empty cloud account “'+account.name+'”. Your local copy stays separate.';
+  $('copyDialog').showModal();
+};
+$('copyDialog').onclose = () => $('copyForm').reset();
+$('copyDialog').oncancel = event => { if ($('copyNow').disabled) event.preventDefault(); };
+$('copyForm').onsubmit = async event => {
+  event.preventDefault();
+  if (!canImport() || $('copyNow').disabled || !$('copyAgree').checked) return;
+  const user = account;
+  const name = cleanName($('copyUser').value);
+  const message = $('copyMessage');
+  const controls = Array.from($('copyForm').elements);
+  const copies = [];
+  let attemptedSave = false;
+  const unavailable = 'Cannot open the local profile. Check the username, password and browser.';
+  let failure = unavailable;
+  controls.forEach(c => { c.disabled=true; });
+  try {
+    message.textContent = 'Opening local profile…';
+    if (!validName(name)) throw Error();
+    const record = await readRecord('people',name);
+    if (!record?.book) throw Error();
+    const local = {name,secret:await derive($('copyPassword').value,record.salt)};
+    await unlockProfile(local,record);
+    const notebook = await readBook(local,record);
+    failure = 'The cloud account changed or has unsaved edits. Reload and try again.';
+    if (localWrite) await localWrite;
+    if (storageError || !canImport() || user !== account) throw Error();
+    const remote = await fetchBook(user);
+    const snapshot = await readBook(user,remote);
+    if (remote.revision !== user.revision || snapshot.notes.length ||
+        JSON.stringify(snapshot.sections) !== JSON.stringify(defaults)) throw Error();
+    const files = notebook.notes.flatMap(n=>n.files || []);
+    failure = 'A file could not be copied. Check your connection and local attachments. The local profile is unchanged.';
+    for (const file of files) {
+      message.textContent = 'Copying file '+(copies.length+1)+' of '+files.length+'…';
+      const bytes = await getFile(local,file.id);
+      if (bytes.byteLength !== file.size) throw Error();
+      file.id = crypto.randomUUID();
+      await putFile(user,file.id,bytes);
+      copies.push(file);
+    }
+    failure = 'The profile changed. Reload and try again. The local profile is unchanged.';
+    if ((await fetchBook(local)).revision !== record.revision || !canImport() || user !== account) throw Error();
+    const book = await protect(user,encode(JSON.stringify(notebook)),'book');
+    message.textContent = 'Saving notebook…';
+    failure = 'Cloud save could not be confirmed. Reload and check the account before retrying. The local profile is unchanged.';
+    attemptedSave = true;
+    await saveRemote(user,book);
+    data = notebook;
+    storageError = syncError = '';
+    $('copyDialog').close();
+    navigate('all');
+    updateStatus();
+    toast('Copied to cloud. The browser profile was kept.');
+  } catch (error) {
+    if (copies.length && (!attemptedSave || error.message === 'conflict')) await removeFiles(user,copies).catch(()=>{});
+    message.textContent = failure;
+  } finally {
+    $('copyPassword').value = '';
+    controls.forEach(c => { c.disabled=false; });
+  }
+};
 let checkingCloud = false;
 async function checkForChanges() {
   const user = account;
@@ -1218,6 +1320,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => $('toast').hidden = true,3200);
 }
 function updateStatus() {
+  $('copyProfile').hidden = !canImport();
   const error = storageError || syncError;
   const msg = storageError ? 'Not saved' : syncError ? 'Sync failed' :
     localWrite ? 'Saving…' : account?.uid ? 'Cloud saved' : account ? 'Saved in browser' : !token ? 'Saved locally' : dirty || busy ? 'Saving to cloud…' : 'Cloud saved';
@@ -2072,10 +2175,10 @@ function setMode(signup) {
   $('scope').textContent = useCloud ? 'Use a profile on this browser' : 'Use a cloud account';
   $('restore').hidden = useCloud;
   if (useCloud) {
-    $('gateTitle').textContent = signup ? 'Create an account' : 'Log in';
+    $('gateTitle').textContent = signup ? 'Create a cloud account' : 'Cloud login';
     $('gateHint').textContent = signup
       ? 'Sync your notes and files across devices. Keep your password safe. It cannot be reset.'
-      : 'Open your notes and files on any device.';
+      : 'Use the same account on your phone and computer. For older notes, choose the browser profile below.';
     $('moveOption').lastChild.textContent = 'Copy the guest notebook into this account';
   } else {
     $('moveOption').lastChild.textContent = 'Move the guest notebook into this profile';
@@ -2171,7 +2274,7 @@ $('accountForm').onsubmit = async e => {
       try {
         await cloudLogin(name,password,creating,raw);
       } catch (error) {
-        accountError(error.status === 429 ? 'Too many requests. Please wait before trying again.' :
+        accountError(error.message === 'setup-pending' ? 'Cloud signup opens when the site owner activates the admin account. You can still use your browser profile.' : error.status === 429 ? 'Too many requests. Please wait before trying again.' :
           creating ? 'Unable to create this account. Check the username and network, or try logging in if signup was interrupted.' :
           'Unable to log in. Check your username, password and connection.');
       }
@@ -2363,6 +2466,7 @@ function updateNotice() {
     $('managedText').textContent = 'I agree that '+(useCloud ? 'the site administrator' : 'the local administrator ('+manager.name+')')+
       ' can read all my notes, tasks and files and issue password reset codes.';
   }
+  $('adminLink').textContent = useCloud ? 'Site admin' : 'Local admin';
   $('adminLink').hidden = useCloud && !service.managed;
   $('forgot').hidden = creating || !!restoreFile || (useCloud ? !service.managed : !manager);
   $('adminLink').href = useCloud || !service ? '#admin' : '#local-admin';
@@ -2522,13 +2626,25 @@ async function initAccess() {
   const setup = !useCloud && !manager;
   $('adminSetup').hidden = !setup;
   $('adminRepeat').required = setup;
-  $('adminHeading').textContent = setup ? 'Set up a local admin' : 'Admin login';
-  $('adminScope').textContent = useCloud ? 'Use the account authorized by the site owner. Access is verified by the server.' :
+  $('adminHeading').textContent = useCloud ? 'Site admin login' : setup ? 'Set up a local admin' : 'Local admin login';
+  $('adminScope').textContent = useCloud ? 'Manage enrolled cloud accounts across devices. Sign in with your My Notes admin email and password.' :
     setup ? 'Choose separate admin credentials for this browser. Only enrolled profiles here can be opened or reset.' :
       'Sign in with the local administrator credentials for this browser.';
   $('adminPassword').autocomplete = setup ? 'new-password' : 'current-password';
   $('adminPassword').minLength = setup ? 12 : 8;
   $('adminEnter').textContent = setup ? 'Create local admin' : 'Log in';
+  if (useCloud) {
+    try {
+      const status = await (await request(adminPath,'POST',{action:'status'})).json();
+      if (!status.ready) {
+        $('adminScope').textContent = 'The site owner still needs to activate the administrator account in Supabase.';
+        return;
+      }
+    } catch {
+      $('adminScope').textContent = 'The account service is unavailable. Check your connection and refresh.';
+      return;
+    }
+  }
   $('adminEnter').disabled = false;
 }
 async function configureEnrollment(user) {
