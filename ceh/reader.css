@@ -1,0 +1,110 @@
+/* Course reader, using the theme tokens shared by CEH and the study plan. */
+.bookTools,.lessonNav,.conditions,.suggest{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.bookTools{margin:6px 0 19px}
+.bookTools .textBtn{margin-left:auto}
+.bookTools .i,.lessonNav .i,.example .i{width:16px;height:16px}
+.lessonNav{margin:20px 0 8px;align-items:baseline;justify-content:space-between;padding:10px 15px;border-radius:12px;background:var(--tint);color:var(--accent)}
+.studyCard .lessonNav details{margin:0;flex:1 1 150px}
+.lessonNav button,.lessonNav summary{font-size:14px;line-height:1.6;text-align:left}
+.lessonNav details div{display:grid;gap:7px;margin:10px 0}
+.lessonNav details button{justify-content:start;font-weight:500}
+.lessonNav button:hover,.mapRow a:hover{text-decoration:underline}
+.lessonNav summary:before{content:'＋';padding-right:6px}
+.lessonNav details[open] summary:before{content:'−'}
+.lessonNav summary{list-style:none}
+.reading{font-size:16px;line-height:1.7}
+.reading [id],#work,#lessonHeading{scroll-margin-top:23px}
+.reading h3,.examMap h3{font-size:20px;letter-spacing:-.025em;margin:29px 0 10px;line-height:1.35}
+.reading p+p{margin-top:13px}
+.reading dl{margin:18px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden;font-size:15px;line-height:1.57}
+.reading dl div{display:grid;grid-template-columns:minmax(134px,28%) 1fr}
+.reading dl div+div{border-top:1px solid var(--line)}
+.reading dt,.reading dd{padding:13px 15px}
+.reading dt{font-weight:650;color:var(--ink);background:var(--soft)}
+.reading dd{margin:0;color:var(--body)}
+.reading .worked{margin:18px 0;background:var(--ice);color:var(--ink);border-left:4px solid var(--blue);padding:16px 18px;border-radius:0 12px 12px 0}
+.reading .checkpoint{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 17px}
+.checkpoint summary{font-size:15px;list-style:none;line-height:1.55;display:flex;align-items:baseline;gap:12px}
+.checkpoint summary:after{content:'＋';margin-left:auto}
+.checkpoint[open] summary:after{content:'−'}
+.reading .checkpoint p{font-size:15px;line-height:1.6}
+.reading .checkpoint[open]{background:var(--soft)}
+.reading figure{margin:18px 0;border-radius:14px;overflow:hidden}
+.reading .example,.sandbox pre{background:#101e39;color:#dfedff}
+.example figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#bad6ff;background:#1b2d4c;font-size:13px;padding:10px 16px;font-weight:600}
+.example button{color:#fff;flex:none;font-size:13px;min-height:28px;padding:4px 7px}
+.example button:hover{background:#314667}
+.reading pre{line-height:1.6;margin:0;padding:16px;tab-size:2;font-size:13.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+.reading pre,.reading code{font-family:Consolas,ui-monospace,"SFMono-Regular",monospace}
+.route{padding:0;display:flex;list-style:none;align-items:stretch;gap:22px;margin:21px 0}
+.route li{flex:1 1 0;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:14px 7px;background:var(--tint);border-radius:11px;position:relative;min-width:0;line-height:1.35}
+.route b{font-size:14px;color:var(--accent)}
+.route span{font-size:13px;margin-top:6px;color:var(--body)}
+.route li+li:before{content:"→";position:absolute;left:-22px;width:22px;text-align:center;top:calc(50% - 12px);color:var(--accent);font-weight:700}
+.route li:last-child{background:var(--lilac)}
+.route li:last-child b{color:var(--violet)}
+.tcpFig,.sandbox{background:var(--soft);padding:18px;border:1px solid var(--line)}
+.tcpFig figcaption{text-align:center;font-size:15px;font-weight:650}
+.tcpFig svg{width:100%;max-width:440px;margin:12px auto 0}
+.sandbox{margin:15px 0;border-radius:13px}
+.sandbox p{font-size:15px;margin-top:7px}
+.sandbox small{font-size:12px;color:var(--accent);font-weight:600}
+.conditions{margin-top:14px}
+.conditions button,.suggest button{background:var(--card);border:1px solid var(--line);font-size:13px;padding:9px 11px}
+.conditions [aria-pressed=true],.suggest button:hover{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.sandbox pre{border-radius:9px;margin:13px 0}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.counts input{font-size:16px}
+#rates{color:var(--accent);font-size:15px;font-weight:650}
+#topicQuery{margin:0 0 12px;font-size:16px}
+.suggest{gap:6px}
+#matches button,.termPrompt{padding:14px;background:var(--soft);border-radius:10px;display:block;width:100%;text-align:left;margin-bottom:9px;overflow-wrap:anywhere}
+#matches button:hover{background:var(--tint)}
+#matches b{font-size:15px;color:var(--accent)}
+#matches span,.mapRow small{display:block;margin-top:5px;color:var(--body);font-size:13px;font-weight:400}
+#termChoices button{display:flex;width:100%;padding:11px;margin:9px 0;text-align:left;justify-content:flex-start}
+#termChoices .keyTerm{opacity:1;background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.examMap{background:var(--card);border:1px solid var(--line);padding:20px 24px;border-radius:15px}
+.examMap summary{font-size:16px}
+.examMap p{margin:12px 0}
+.mapRow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-weight:600}
+.mapRow div{display:flex;flex-wrap:wrap;gap:6px}
+.mapRow a{padding:5px 10px;background:var(--tint);font-size:13px;border-radius:8px}
+@media(min-width:950px) and (min-height:780px){.topicBox{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}}
+@media(min-width:681px) and (max-width:900px),(max-width:590px){
+ .reading dl div{display:block;padding:12px 14px}
+ .reading dt{background:none;padding:0 0 5px;color:var(--accent)}
+ .reading dd{padding:0}
+ .route{flex-direction:column}
+ .route li+li:before{content:'↓';top:-22px;left:calc(50% - 11px)}
+ .route li{padding:11px 13px;display:block;text-align:left}
+ .route span{display:block;margin-top:3px}
+ .reading h3{font-size:18px}
+ .reading pre{font-size:13px;padding:14px}
+ .mapRow{align-items:flex-start;flex-direction:column}
+ .reading .checkpoint,.sandbox{padding:12px}
+ .counts{gap:8px}
+}
+@media(max-width:680px){
+ .reading,.reading p,.reading dd{font-size:15px}
+ .bookTools{gap:8px;margin:8px 0 11px}
+ .bookTools .borderBtn{flex:1 1 auto;padding:7px;font-size:13px;gap:5px}
+ .bookTools .textBtn{margin:0;min-height:29px;padding:0 5px}
+ .lessonNav{padding:10px 12px;gap:6px}
+ .lessonNav button,.lessonNav summary{font-size:13px}
+ .examMap{padding:15px}
+ .example figcaption{padding:9px 12px}
+ .topicBox .resourceLinks{gap:4px 12px}
+ .topicBox .resourceLinks a{font-size:12px}
+}
+.topicBox details summary{list-style:none;display:flex;gap:8px;justify-content:space-between;align-items:center;min-height:34px;font-size:14px}
+.topicBox details summary:after{content:'＋'}
+.topicBox details[open] summary:after{content:'−'}
+.topicBox .topicList summary{font-size:16px;color:var(--ink)}
+.topicBox .resourceLinks{border-top:none}
+.topicBox .supplement{border-top:1px solid var(--line);padding:7px 0}
+#myNotes{display:block;scroll-margin-top:25px}
+.runGuide{padding:9px 0}
+.runGuide summary{list-style:disclosure-closed}
+.runGuide[open] summary{list-style:disclosure-open}
+.runGuide code{font-size:13px}

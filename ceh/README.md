@@ -6,9 +6,15 @@ An independent study companion with original practice material. It has no affili
 
 ## Plan
 
-1. Days 1–80 cover 20 core modules in the [training sequence](https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/). Read the outline first, follow the study links, complete three daily exercises and take a five-question quiz on the fourth day.
+1. Days 1–80 cover 20 core modules in the [training sequence](https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/). Use Find a topic to search every day. Each unit contains three lessons with worked examples and a case followed by a five-question quiz. External references are optional. Use the review cards for immediate feedback. Their score is temporary.
 2. Days 81–88 cover AI safety, scope, evidence handling, reporting and risk communication for the updated outline.
 3. Days 89–90 are for a four-hour mock and a targeted review. The schedule is self-paced. Open an exam at any point if it better suits your date.
+
+## Course notes
+
+**Save all lessons** downloads one self-contained HTML reader with the 90 lessons, reference tables, diagrams and worked answers. It excludes personal notes and scores. Interactive exercises, progress and quizzes stay in the portal. Reading estimates use about 160 words per minute. Practice times are suggested budgets, with four hours reserved for the full mock.
+
+Day 10 offers a traffic-free port-state simulation and a separate optional single-port Nmap demonstration bound to a disposable Python service on IPv4 loopback. Do not serve personal directories. The terminal output is illustrative. Day 18 includes an interactive precision and recall calculator. Higher-risk subjects use concepts, defensive design and fictional evidence.
 
 ## Practice formats
 
@@ -22,4 +28,4 @@ Checkmarks, study notes and latest submitted results save in this browser. In-pr
 
 ## Development
 
-Serve the parent repository root with a local static server and open /ceh/. This page shares the base CSS in ../roadmap/style.css. No build step is needed. The lesson data is in course.js, questions in bank.js, test behavior in quiz.js, the plan in learn.js and saving in state.js. Keep progress IDs stable when editing. The client-side answer keys are suitable for self-study only.
+Serve the parent repository root with a local static server and open /ceh/. This page shares the base CSS in ../roadmap/style.css. No build step is needed. The outlines and exercises are in course.js. Detailed lessons are in notes-1.js through notes-4.js, the reader and offline export in reader.js, questions in bank.js, test behavior in quiz.js, the plan in learn.js and saving in state.js. Keep progress IDs stable when editing. The client-side answer keys are suitable for self-study only.

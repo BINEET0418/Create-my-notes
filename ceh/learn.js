@@ -22,8 +22,8 @@ function syllabusBox(i){
  const u=units[i], list=u?u.outline:['Select the correct exam format','Complete a timed paper','Grade written responses','Review your weakest topics','Plan your next revision'];
  return `<aside class="panel topicBox"><div class="split"><span class="caps">${unitLabel(i)}</span><span class="badge">${daysComplete(i)}/${u?4:2} days</span></div>
  <h2>${u?esc(u.name):'Mock & revision'}</h2>
- <h3>Syllabus outline</h3><ol>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
- <div class="resourceLinks"><b>Study materials</b>${(u?u.refs:['v5','v6']).map(ref).join('')}</div>
+ <details class="topicList" ${i===22||day%4===1||innerWidth>680?"open":""}><summary>Syllabus outline</summary><ol>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
+ <details class="supplement"><summary>Optional references</summary><div class="resourceLinks">${(u?u.refs:['v5','v6']).map(ref).join('')}</div></details>
  <p class="thin">${u?'2027 topics · '+u.domains.map(d=>domainNames[d-1]).join(' &amp; '):'Check the outline that matches your booking.'}</p></aside>`;
 }
 function daily(){
@@ -35,17 +35,19 @@ function daily(){
  ${day!==next&&originalTasks().some(t=>!done(t))?`<a href="${dayURL(next)}" class="textBtn">Resume day ${next} ${icon('arrow')}</a>`:''}</div>`;
  const tabs=entries.map(([name],n)=>{
   const d=i*4+n+1;
-  return `<a class="dayStep ${n===j?'selected':''}" href="${dayURL(d)}" aria-label="Day ${d} · ${esc(name)}" ${n===j?'aria-current="step"':''}>${get('done','d'+d)?icon('check'):''}Day ${d}</a>`;
+  return `<a class="dayStep ${n===j?'selected':''}" href="${dayURL(d)}" aria-label="Day ${d} · ${esc(book.heading(d))}" ${n===j?'aria-current="step"':''}>${get('done','d'+d)?icon('check'):''}Day ${d}</a>`;
  }).join('');
- const time=day===89?'4 hours':day===90?'60 min':['45 min','60 min','60 min','30 min'][j];
+ const time=book.time(day,entries[j]);
  const quizAction=i<22&&j===3?`<div class="flex links">${startButton(k)}${resultLink(k)}</div>`:i===22?`<a class="action launch" href="${day===89?'#mocks':'#results'}">${day===89?'Choose mock exam':'Open results'} ${icon('arrow')}</a>`:'';
- return jump+`<div class="studyGrid">${syllabusBox(i)}<div><article class="panel lesson studyCard"><div class="daySteps">${tabs}</div><div class="pad">
+ return jump+book.toolsBar(i)+`<div class="studyGrid">${syllabusBox(i)}<div><article class="panel lesson studyCard"><div class="daySteps">${tabs}</div><div class="pad">
  <div class="split"><div class="caps">Day ${pad(day)} / 90 · ${j===3?'Quiz':day>88?'Revision':'Lesson'}</div><span class="flex thin">${icon('clock')}${time}</span></div>
- <h2>${esc(title)}</h2><p>${esc(concept)}</p>
- <div class="exercise"><h3>${day>88?'Your task':j===3?'Knowledge check':'Practice exercise'}</h3><p>${esc(action)}</p>${quizAction}</div>
+ <h2 id="lessonHeading">${esc(book.heading(day))}</h2>
+ ${j===3?'':'<p>'+esc(concept)+'</p>'}
+ ${book.quickLinks(day)}${book.renderBody(day)}
+ <div class="exercise" id="work"><h3>${day>88?'Your task':j===3?'Knowledge check':'Practice exercise'}</h3><p>${j===3?esc(concept)+' ':''}${esc(action)}</p>${quizAction}</div>
  <details id="model"><summary>${day>88||j===3?'Study tip':'Show worked answer'}</summary><p>${esc(answer)}</p></details>
  ${i<22?`<details class="tip"><summary>Exam distinction · ${esc(distinctions[i][0])}</summary><p>${esc(distinctions[i][1])}</p></details>`:''}
- <label>My notes<textarea rows="3" id="note" maxlength="3500" placeholder="Write your answer or save a revision point…">${esc(get('notes',id))}</textarea></label>
+ <label id="myNotes">My notes<textarea rows="3" id="note" maxlength="3500" placeholder="Write your answer or save a revision point…">${esc(get('notes',id))}</textarea></label>
  <div class="flex dayActions">${day>1?`<a class="textBtn previous" href="${dayURL(day-1)}">${icon('left')}Previous</a>`:''}
  <button class="${finished?'borderBtn':'action'}" id="complete">${icon(finished?'backup':'check')}${finished?'Reopen day':'Mark complete'}</button>
  <a class="${finished?'action':'borderBtn'}" href="${day===90?'#results':dayURL(day+1)}">${day===90?'Results':j===3?'Next module':'Next day'}${icon('arrow')}</a></div></div></article>
@@ -54,10 +56,10 @@ function daily(){
 function syllabus(){
  const list=units.map((u,i)=>`<details class="outlineRow"><summary><span class="number ${daysComplete(i)===4?'full':''}">${pad(i+1)}</span><span>${esc(u.name)}<small>Days ${i*4+1}–${i*4+4} · ${daysComplete(i)}/4 completed</small></span>${icon('down')}</summary>
  <div class="outlineContent"><b>Syllabus outline</b><ul>${u.outline.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
- <b>Daily lessons</b>${dayEntries(i).map(([title],j)=>`<a href="${dayURL(4*i+j+1)}">Day ${4*i+j+1} · ${esc(title)}</a>`).join('')}
+ <b>Daily lessons</b>${dayEntries(i).map(([title],j)=>`<a href="${dayURL(4*i+j+1)}">Day ${4*i+j+1} · ${esc(book.heading(4*i+j+1))}</a>`).join('')}
  <div class="links flex">${u.refs.map(ref).join('')}</div></div></details>`);
- return intro('Course overview','Syllabus & study plan','Each module starts with five topics. Study one lesson per day, try its exercise and compare your answer. On the fourth day, take the quiz. The final two days are for a full mock and revision.')+
- `<div class="panel pad section"><h2>20 core modules</h2><p class="cardText">Organized around the CEH training sequence. Exercises focus on concepts, defensive decisions and fictional evidence. For live lab practice use your authorized course environment.</p>
+ return intro('Course overview','Syllabus & study plan','Each unit has three lessons and a case with a quiz. Reading estimates use 160 words per minute, rounded up. Practice time is a suggested budget for the exercises and self-checks. Save all lessons for an offline HTML copy without personal data.')+
+ `${book.map()}<div class="panel pad section"><h2>20 core modules</h2><p class="cardText">Follow the links below to study each day. The examples use fictional data, local demonstrations and simulations. External references are optional.</p>
  <div class="links flex">${ref('guide')}${ref('v5')}${ref('v6')}</div>${list.slice(0,20).join('')}
  <h2 class="gapTop">2027 study units</h2><p class="cardText">These two additional units supplement the core course. The newer exam divides knowledge into 14 domains. Study both units if your exam uses that outline.</p>${list.slice(20).join('')}
  <h2 class="gapTop">Final review</h2><div class="flex links"><a href="#day-89">Day 89 · Sit a mock</a><a href="#day-90">Day 90 · Review your results</a></div></div>`;
@@ -102,6 +104,7 @@ function render(){
  content.classList.toggle('single',page!=='daily');
  content.innerHTML=form?(match[1]==='take'?take(form):result(form)):({daily,syllabus,quizzes,results,mocks})[page]();
  if(form&&match[1]==='take')bindExamPaper(form);
+ if(page==='daily')book.updateRates();
  statusText();
 }
 $('content').addEventListener('input',e=>{
@@ -122,9 +125,16 @@ $('content').addEventListener('click',e=>{
  if(b.dataset.retry)launch(b.dataset.retry,true);
  if(b.dataset.zero)gradeCase(b.dataset.zero,0);
  if(b.id==='complete'){
-  const id='d'+day,tick=!get('done',id),show=$('model').open;
+  const id='d'+day,tick=!get('done',id);
+  const expanded=[...document.querySelectorAll('.studyCard details')].map(x=>x.open);
+  const previousTop=$('complete').getBoundingClientRect().top;
+  const counts=[...document.querySelectorAll('.counts input')].map(x=>x.value);
   history.replaceState(null,'',dayURL(day));
-  set('done',id,tick);render();$('model').open=show;
+  set('done',id,tick);render();
+  document.querySelectorAll('.studyCard details').forEach((x,i)=>x.open=expanded[i]);
+  document.querySelectorAll('.counts input').forEach((x,i)=>x.value=counts[i]);
+  book.updateRates();
+  window.scrollBy(0,$('complete').getBoundingClientRect().top-previousTop);
   $('complete').focus({preventScroll:true});
   toast('Day '+day+(tick?' complete':' reopened'));
  }
