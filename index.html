@@ -418,6 +418,7 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
 #copyInfo,#copyMessage{overflow-wrap:anywhere}
 #copyMessage{color:var(--accent);font-size:13px}
 </style>
+<link rel="stylesheet" href="jobs.css">
 </head>
 <body class="locked">
 <section id="adminPage" hidden>
@@ -575,6 +576,23 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
       <button id="theme" class="icon-btn" title="Dark mode" aria-label="Dark mode"></button>
     </header>
     <p id="storageAlert" role="alert" hidden></p>
+    <section id="jobBoard" aria-labelledby="jobsTitle" hidden>
+      <div class="spread jobs-head">
+        <div>
+          <h1 id="jobsTitle">Jobs</h1>
+          <p>Government cybersecurity roles in India</p>
+        </div>
+        <button id="jobsRefresh" class="secondary" data-i="refresh">Refresh</button>
+      </div>
+      <div class="jobs-tabs" role="group" aria-label="Job views">
+        <button data-jobs="open" aria-pressed="true">Open</button>
+        <button data-jobs="mine" aria-pressed="false">My notes</button>
+        <button data-jobs="notices" aria-pressed="false">Notices</button>
+        <button data-jobs="sources" aria-pressed="false">Sources</button>
+      </div>
+      <div id="jobUpdate" role="status"></div>
+      <div id="jobList"></div>
+    </section>
     <div id="home">
       <section id="banner" aria-label="Today">
         <svg id="scene" viewBox="0 0 1100 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -702,7 +720,7 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
         </div>
       </section>
     </div>
-    <div class="toolbar row">
+    <div class="toolbar row" id="noteToolbar">
       <div class="row grow">
         <h1 class="cut" id="heading">All notes</h1><span id="total" hidden></span>
       </div>
@@ -749,6 +767,13 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
     <button id="close" class="icon-btn" data-i="x" aria-label="Close editor" title="Close"></button>
   </div>
   <input id="title" placeholder="Note title" aria-label="Note title" autocomplete="off" autofocus>
+  <div id="jobInfo" class="row" hidden>
+    <label for="jobStage">Application status</label>
+    <select id="jobStage">
+      <option>Saved</option><option>Preparing</option><option>Applied</option>
+      <option>Interview</option><option>Offer</option><option>Closed</option>
+    </select>
+  </div>
   <div id="projectInfo" hidden>
     <label for="description" class="project-label">Project description</label>
     <textarea class="field" id="description" rows="3" placeholder="What is this project about?"></textarea>
@@ -813,6 +838,8 @@ body.locked>main,body.locked>aside,body.locked>#scrim,body:not(.locked)>#gate{di
 'use strict';
 const $ = id => document.getElementById(id);
 const icons = {
+  jobs:'M3 7h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM8 7V4h8v3M2 11q10 5 20 0M12 12v3',
+  refresh:'M20.5 9A9 9 0 1 0 21 15M21 3v6h-6',
   clip:'M20 11 11 20a6 6 0 0 1-8-8L13 2a4 4 0 0 1 6 6L9 18a2 2 0 0 1-3-3l9-9',
   download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
   person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2',
@@ -868,6 +895,27 @@ let data = {sections:[...defaults],notes:[]};
 let view = 'all', folder = '', current = null, draft = false, checklist = false;
 let token = '', sha = '', dirty = false, busy = false, timer, toastTimer;
 let blocked = false, storageError = '', syncError = '';
+
+// Make Jobs available to old notebooks without writing to them on sign-in.
+// Keep the original three stored defaults so empty notebooks still support import.
+function jobsFolder() {
+  return data.sections.find(name => name.toLowerCase() === 'jobs') || 'Jobs';
+}
+function notebookSections() {
+  return [...new Set([...data.sections, jobsFolder()])];
+}
+function inJobs() {
+  return view === 'folder' && folder === jobsFolder();
+}
+function showJobStatus() {
+  $('jobInfo').hidden = current.section !== jobsFolder();
+  $('jobStage').value = current.jobStage || 'Saved';
+  if ($('jobStage').selectedIndex < 0) $('jobStage').selectedIndex = 0;
+}
+$('jobStage').onchange = () => {
+  current.jobStage = $('jobStage').value;
+  edit();
+};
 
 // To-Do is a checklist even when created through New note or the section picker.
 function isChecklist(note) {
@@ -1221,7 +1269,7 @@ async function checkForChanges() {
       if (safe() && next.revision > user.revision) {
         data = notebook;
         user.revision = next.revision;
-        if (view === 'folder' && !data.sections.includes(folder)) navigate('all');
+        if (view === 'folder' && !notebookSections().includes(folder)) navigate('all');
         else render();
       }
     }
@@ -1457,7 +1505,7 @@ window.addEventListener('beforeunload',e => {
 
 // Navigation and note cards
 function color(section) {
-  return colors[Math.max(0,data.sections.indexOf(section)) % colors.length];
+  return colors[Math.max(0,notebookSections().indexOf(section)) % colors.length];
 }
 function menu(open) {
   const wasOpen = document.body.classList.contains('menu');
@@ -1473,6 +1521,12 @@ matchMedia('(max-width:860px)').onchange = () => menu(false);
 function navigate(next,section='') {
   view = next;
   folder = section;
+  if (inJobs()) {
+    if (location.hash !== '#jobs') history.replaceState(null,'','#jobs');
+    window.jobsBoard?.enter();
+  } else if (location.hash === '#jobs') {
+    history.replaceState(null,'',location.pathname + location.search);
+  }
   $('search').value = '';
   menu(false);
   render();
@@ -1484,10 +1538,12 @@ function matches(note,type,section) {
 }
 function navButton(type,title,active) {
   const btn = el('button','nav');
-  const img = icon(type);
+  const jobs = type === 'folder' && title === jobsFolder();
+  const img = icon(jobs ? 'jobs' : type);
   if (type === 'folder') img.style.color = color(title);
   const count = data.notes.filter(n => matches(n,type,title)).length;
-  btn.append(img,el('span','grow cut',title),el('span','count',count));
+  btn.append(img,el('span','grow cut',title));
+  if (!jobs) btn.append(el('span','count',count));
   btn.title = title;
   if (active) btn.setAttribute('aria-current','page');
   btn.onclick = () => navigate(type,type === 'folder' ? title : '');
@@ -1519,6 +1575,7 @@ function card(n) {
   const summary = (n.description || '').trim() || n.body.trim();
   const preview = el('div','preview',summary.slice(0,500) || (n.files?.length ? 'Project files' : 'No text yet'));
   article.append(row,preview);
+  if (n.jobStage && n.section === jobsFolder()) article.append(el('span','job-stage',n.jobStage));
   if (isChecklist(n)) {
     const rows = readTasks(n);
     const visible = rows.filter(t => t.text.trim());
@@ -1578,7 +1635,7 @@ function card(n) {
 }
 function folderButton(section,active) {
   const button = navButton('folder',section,active);
-  if (defaults.includes(section)) return button;
+  if (defaults.includes(section) || section === jobsFolder()) return button;
   const group = el('div','row custom-section');
   const remove = el('button','icon-btn delete-section');
   remove.title = 'Delete section “'+section+'”';
@@ -1608,17 +1665,25 @@ function renderNav() {
   const searching = !!$('search').value.trim();
   $('views').replaceChildren(...Object.entries(views).map(([type,title]) =>
     navButton(type,title,!searching && view === type)));
-  $('folders').replaceChildren(...data.sections.map(s =>
+  $('folders').replaceChildren(...notebookSections().map(s =>
     folderButton(s,!searching && view === 'folder' && folder === s)));
 }
 function render() {
   const q = $('search').value.trim().toLowerCase();
-  const title = q ? 'Search results' : view === 'folder' ? folder : views[view];
+  const jobs = !q && inJobs() && !!window.jobsBoard;
+  const title = q ? 'Search results' : jobs ? 'Job notes' : view === 'folder' ? folder : views[view];
   $('heading').textContent = $('heading').title = title;
   $('home').hidden = !!q || view !== 'all';
   $('hotkey').hidden = !!$('search').value;
   $('clear').hidden = !$('hotkey').hidden;
   renderNav();
+  $('jobBoard').hidden = !jobs;
+  const showNotes = !jobs || window.jobsBoard.draw();
+  $('noteToolbar').hidden = $('notes').hidden = !showNotes;
+  if (!showNotes) {
+    $('empty').hidden = true;
+    return;
+  }
   const notes = data.notes.filter(n => q ? searchText(n).includes(q) : matches(n,view,folder));
   const sort = $('sort');
   $('sortLabel').textContent = sort.selectedOptions[0].textContent;
@@ -1641,6 +1706,11 @@ function render() {
     hint = view === 'star' ? 'Star a note to find it here.' : 'Mark a note as completed to see it here.';
     action = 'Go to all notes';
     run = () => navigate('all');
+  } else if (jobs) {
+    heading = 'No job notes yet';
+    hint = 'Save a listing from Open or add your own job here.';
+    action = 'New job note';
+    run = () => createNote();
   } else if (view === 'folder') {
     hint = 'Create a note in this section to get started.';
     action = 'New note';
@@ -1667,7 +1737,7 @@ $('name').oninput = () => $('name').setCustomValidity('');
 $('sectionForm').onsubmit = e => {
   e.preventDefault();
   const name = $('name').value.trim();
-  if (!name || data.sections.some(s => s.toLowerCase() === name.toLowerCase())) {
+  if (!name || notebookSections().some(s => s.toLowerCase() === name.toLowerCase())) {
     $('name').setCustomValidity(name ? 'This section already exists.' : 'Enter a section name.');
     $('name').reportValidity();
     return;
@@ -1892,9 +1962,10 @@ $('editor').oncancel = e => { if (fileBusy) e.preventDefault(); };
 function openEditor(n,isNew=false) {
   current = n;
   draft = isNew;
-  const sections = [...new Set([...data.sections,n.section])];
+  const sections = [...new Set([...notebookSections(),n.section])];
   $('section').replaceChildren(...sections.map(s => new Option(s,s)));
   $('section').value = n.section;
+  showJobStatus();
   $('title').value = n.title;
   $('favorite').setAttribute('aria-pressed',!!n.star);
   $('delete').hidden = draft;
@@ -1924,6 +1995,10 @@ function edit(now=Date.now()) {
     current.body = $('body').value;
     current.done = $('done').checked;
   }
+  if (current.section === jobsFolder()) {
+    if (!data.sections.includes(current.section)) data.sections.push(current.section);
+    current.jobStage = $('jobStage').value;
+  }
   current.updated = now;
   if (draft) {
     data.notes.unshift(current);
@@ -1935,6 +2010,7 @@ function edit(now=Date.now()) {
 $('description').oninput = $('title').oninput = $('body').oninput = $('done').onchange = () => edit();
 $('section').onchange = () => {
   current.section = $('section').value;
+  showJobStatus();
   if (checklist && !isChecklist(current)) {
     const rows = Array.from($('items').children,item => item.task);
     // Preserve checked tasks and dates if a list is moved to another folder.
@@ -1975,6 +2051,10 @@ $('editor').onclose = () => {
   current = null;
   $('picker').value = '';
   if (draft) return;
+  if (inJobs() && window.jobsBoard && !n.jobId && n.section === folder && !$('search').value.trim()) {
+    window.jobsBoard.showNotes();
+    return;
+  }
   if (data.notes.includes(n) && ($('search').value.trim() || !matches(n,view,folder))) {
     if (!$('search').value.trim() && view === 'folder' && n.section !== folder) navigate('folder',n.section);
     else if ($('search').value.trim() && searchText(n).includes($('search').value.toLowerCase().trim())) render();
@@ -2210,7 +2290,8 @@ function enterNotebook(user,notebook) {
   configureEnrollment(user);
   document.body.classList.remove('locked');
   updateStatus();
-  navigate('all');
+  if (location.hash === '#jobs') navigate('folder',jobsFolder());
+  else navigate('all');
 }
 $('guest').onclick = () => {
   try {
@@ -2581,6 +2662,10 @@ function goHome() {
 window.addEventListener('hashchange',() => {
   if (operator) { goHome(); return; }
   if (adminRoute() || !$('adminPage').hidden) location.reload();
+  else if (!document.body.classList.contains('locked')) {
+    if (location.hash === '#jobs') navigate('folder',jobsFolder());
+    else if (inJobs()) navigate('all');
+  }
 });
 $('leaveAdmin').onclick = goHome;
 let adminIdle;
@@ -2817,5 +2902,6 @@ $('copyCode').onclick = async () => {
 initAccess();
 
 </script>
+<script src="jobs.js"></script>
 </body>
 </html>

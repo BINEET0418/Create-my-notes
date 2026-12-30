@@ -33,8 +33,19 @@ Keep daily notes, project files and to-dos in a single-page notebook. Sign in on
 ## Projects and sections
 
 - Choose **Projects → New note** and add a project title, description and working notes. **Attach files** accepts multiple PDFs and other file types of up to 20 MB each, subject to browser storage. Click the filename to download or the × to remove it. Search covers titles, descriptions, notes and filenames.
-- Use the trash button beside a custom section to remove it. The confirmation explains how many notes will move to **Daily Notes**. The notes keep their attachments. **Daily Notes**, **Projects** and **To-Do** are protected.
+- Use the trash button beside a custom section to remove it. The confirmation explains how many notes will move to **Daily Notes**. The notes keep their attachments. **Daily Notes**, **Projects**, **To-Do** and **Jobs** are protected.
 - In guest mode, attachments stay in this browser. Optional legacy GitHub sync covers note text and attachment metadata only. Use a profile and an encrypted backup to transfer files.
+
+## Cybersecurity jobs
+
+Open [Jobs](https://bineet0418.github.io/Create-my-notes/#jobs) after signing in or choose **Jobs** in the sidebar. On a phone, tap the menu at the top left.
+
+- **Open** lists verified government cybersecurity vacancies by deadline. **Refresh** loads the latest published check. Confirm the exact cutoff with the employer.
+- **Save job** copies a snapshot into your current notebook. You can add notes and change the application status. Saving never applies for a job. The notebook's existing sync and administrator access rules apply.
+- **My notes** keeps saved roles and manually added job notes available after deadlines pass. Use **New note** or **+** to add a job yourself. A saved copy keeps its original details, so check the current listing for extensions.
+- **Notices** includes results, restricted recruitment and closed roles. **Sources** links to official recruitment pages.
+
+The public feed is `jobs.json`. Keep private information out of this file. Use stable IDs, ISO dates in India, a per-item `checked` date and official HTTPS links. Set `status` to `open` only for verified listings with a deadline and application link. For a known cutoff, add `closesAt` with a +05:30 offset on the deadline date. Otherwise the card moves to Notices at the end of the day in India. Use `notice` for results, restricted routes or uncertain windows and `closed` for withdrawn or closed listings. Set `asOf` to the actual review date.
 
 ## Using the notebook
 

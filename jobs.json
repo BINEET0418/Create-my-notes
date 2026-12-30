@@ -1,0 +1,82 @@
+{
+  "asOf": "2026-12-30",
+  "sources": [
+    {"org":"NeGD","name":"National e-Governance Division","url":"https://negd.gov.in/careers/","summary":"Openings and official advertisements. Use the DIC portal to submit an application."},
+    {"org":"DIC","name":"Digital India Corporation","url":"https://ora.digitalindiacorporation.in/","summary":"Search for “security” and select the eye icon in the Detail column to see eligibility and apply."},
+    {"org":"CERT-In","name":"Indian Computer Emergency Response Team","url":"https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLISTRE","summary":"Scientist B selection and reserve lists are available."},
+    {"org":"NIC","name":"National Informatics Centre","url":"https://recruitment.nic.in/","summary":"Check the advertisement number and application window for each recruitment."},
+    {"org":"DRDO","name":"Defence Research and Development Organisation","url":"https://drdo.gov.in/drdo/offerings/vacancies","summary":"Check each laboratory’s advertisement for the discipline, selection route and closing date."},
+    {"org":"NTRO","name":"National Technical Research Organisation","url":"https://ntro.gov.in/","summary":"The official site could not be verified in this review. Check the recruitment section directly."},
+    {"org":"IB","name":"Intelligence Bureau","url":"https://mha.gov.in/whats-new","summary":"Look for IB recruitment in the Ministry of Home Affairs announcements."},
+    {"org":"I4C","name":"Indian Cyber Crime Coordination Centre","url":"https://www.mha.gov.in/vacancies","summary":"The Ministry of Home Affairs publishes I4C vacancy circulars here. Check for deputation restrictions."},
+    {"org":"ISRO","name":"Indian Space Research Organisation","url":"https://www.isro.gov.in/CurrentOpportunities.html","summary":"Review central and centre-specific notices for the eligible engineering disciplines."},
+    {"org":"C-DAC","name":"Centre for Development of Advanced Computing","url":"https://cdac.in/index.aspx?id=current_jobs","summary":"The current Group A listing covers several functions. A specific cybersecurity opening could not be confirmed."}
+  ],
+  "items": [
+    {
+      "id": "negd-vapt-2026-12",
+      "org": "NeGD",
+      "title": "Application Security / VAPT Engineer",
+      "location": "Delhi",
+      "type": "Full-time contract · 1 post",
+      "status": "open",
+      "checked": "2026-12-30",
+      "deadline": "2026-12-31",
+      "requirement": "3–4 years of hands-on VAPT and application security, including manual testing of web apps, APIs, Android and iOS.",
+      "detail": "A bachelor’s degree in CS, IT, cybersecurity or a related field is required. Identity management is a plus. Travel is required. No salary figure is listed.",
+      "action": "Search for “security” on the portal and open the eye icon next to the NeGD role.",
+      "notice": "https://negd-media.digitalindiacorporation.in/wp-content/uploads/2026/12/Advt_Application-Security-VAPT-Engineer_NeGD.pdf",
+      "apply": "https://ora.digitalindiacorporation.in/"
+    },
+    {
+      "id": "dic-mybharat-cyber-manager-2026-12",
+      "org": "DIC",
+      "title": "Sr. Cyber Security Manager",
+      "location": "Noida",
+      "type": "Full-time contract · 1 post",
+      "status": "open",
+      "checked": "2026-12-30",
+      "deadline": "2026-12-31",
+      "requirement": "At least 8 years in cybersecurity, including 3 years in a management or lead role.",
+      "detail": "MY Bharat 2.0 requires a bachelor’s or master’s degree in cybersecurity, CS, IT or a related field. The role covers cloud security, incident response and compliance. Pay depends on experience. The application portal lists Noida, while NeGD also mentions Delhi.",
+      "action": "Search for “security” on the portal and open the eye icon next to the DIC role.",
+      "notice": "https://negd-media.digitalindiacorporation.in/wp-content/uploads/2026/12/Advertisement-MY-Bharat-Sr.-Cyber-Security-Manager.pdf",
+      "apply": "https://ora.digitalindiacorporation.in/"
+    },
+    {
+      "id": "i4c-deputy-director-158-2026",
+      "org": "I4C",
+      "title": "Deputy Director",
+      "location": "New Delhi",
+      "type": "Deputation · 1 post · Level 11",
+      "status": "notice",
+      "label": "Deputation",
+      "checked": "2026-12-30",
+      "requirement": "Only eligible officers from the bodies listed in Annexure I can apply through their employer. A private-sector job alone does not qualify.",
+      "detail": "The circular dated 21 Dec 2026 allows 60 days from publication in Employment News. The exact closing date is unconfirmed. Check the service grade and experience rules in Annexure I.",
+      "notice": "https://mha.gov.in/files/vacancies_documents/VacancyCircular_28122026.pdf"
+    },
+    {
+      "id": "cert-in-scb-2026-1",
+      "org": "CERT-In",
+      "title": "Scientist B",
+      "type": "CERT-In/SCB/2026/1 · 133 posts",
+      "status": "notice",
+      "label": "Results",
+      "checked": "2026-12-30",
+      "requirement": "CERT-In has published provisional selection and reserve lists for this recruitment cycle. Applications are closed.",
+      "notice": "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLISTRE"
+    },
+    {
+      "id": "nic-scb-2026-1",
+      "org": "NIC",
+      "title": "Scientist B",
+      "type": "NIC/SCB/2026/1 · Direct recruitment",
+      "status": "closed",
+      "checked": "2026-12-30",
+      "deadline": "2026-04-24",
+      "requirement": "The spring advertisement used GATE scores for interview shortlisting. The original application window has ended.",
+      "notice": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/04/202604102012904501.pdf"
+    }
+  ]
+}
