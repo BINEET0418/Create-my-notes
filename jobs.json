@@ -51,10 +51,11 @@
       "type": "Deputation · 1 post · Level 11",
       "status": "notice",
       "label": "Deputation",
+      "deadline": "2027-02-21",
       "checked": "2026-12-30",
       "requirement": "Only eligible officers from the bodies listed in Annexure I can apply through their employer. A private-sector job alone does not qualify.",
-      "detail": "The circular dated 21 Dec 2026 allows 60 days from publication in Employment News. The exact closing date is unconfirmed. Check the service grade and experience rules in Annexure I.",
-      "notice": "https://mha.gov.in/files/vacancies_documents/VacancyCircular_28122026.pdf"
+      "detail": "MHA lists 21 Feb 2027. The circular specifies 60 days from publication in Employment News. Confirm the cutoff with your forwarding office. See Annexure I for grade and experience requirements.",
+      "notice": "https://www.mha.gov.in/files/vacancies_documents/VacancyCircular_28122026.pdf"
     },
     {
       "id": "cert-in-scb-2026-1",
