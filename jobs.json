@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "sources": [
     {"org":"NeGD","name":"National e-Governance Division","url":"https://negd.gov.in/careers/","summary":"The Application Security / VAPT Engineer and Sr. Cyber Security Manager deadlines passed on 31 Dec 2026. Neither role remains on the current openings page. The archived advertisement PDFs were unavailable."},
     {"org":"DIC","name":"Digital India Corporation","url":"https://ora.digitalindiacorporation.in/","summary":"Neither December security role appears among the nine current portal listings. No extension was found."},
@@ -8,9 +8,9 @@
     {"org":"DRDO","name":"Defence Research and Development Organisation","url":"https://drdo.gov.in/drdo/offerings/vacancies","summary":"The vacancy board lists research fellowships and consultancies for retired officials. No cybersecurity vacancy could be confirmed."},
     {"org":"NTRO","name":"National Technical Research Organisation","url":"https://ntro.gov.in/","summary":"The official site was unavailable during this review. Current vacancies and changes remain unverified."},
     {"org":"IB","name":"Intelligence Bureau","url":"https://mha.gov.in/whats-new","summary":"No new IB cybersecurity notice was confirmed in the Ministry of Home Affairs announcements."},
-    {"org":"I4C","name":"Indian Cyber Crime Coordination Centre","url":"https://www.mha.gov.in/vacancies","summary":"The Ministry of Home Affairs publishes I4C vacancy circulars here. Check for deputation restrictions."},
+    {"org":"I4C","name":"Indian Cyber Crime Coordination Centre","url":"https://www.mha.gov.in/vacancies","summary":"MHA still lists 21 Feb 2027 for Deputy Director on deputation. The I4C homepage was inaccessible."},
     {"org":"ISRO","name":"Indian Space Research Organisation","url":"https://www.isro.gov.in/CurrentOpportunities.html","summary":"No cybersecurity vacancy was confirmed in the current ISRO and centre-specific listings."},
-    {"org":"C-DAC","name":"Centre for Development of Advanced Computing","url":"https://www.cdac.in/index.aspx?id=current_jobs","summary":"The Thiruvananthapuram selection lists are dated 1 Oct 2026. The Group A application portal was inaccessible, so no new security vacancy was verified."}
+    {"org":"C-DAC","name":"Centre for Development of Advanced Computing","url":"https://www.cdac.in/index.aspx?id=current_jobs","summary":"C-DAC lists rolling Adjunct Engineer roles without a fixed deadline. The scheme form was accessible, but some individual forms and the separate Group A portal could not be verified."}
   ],
   "items": [
     {
@@ -50,7 +50,7 @@
       "status": "notice",
       "label": "Deputation only",
       "deadline": "2027-02-21",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "requirement": "Eligible officers must apply through their employer. MHA lists 21 Feb 2027. The circular gives 60 days from publication in Employment News. Confirm the cutoff with the forwarding office.",
       "detail": "Applicants must be 56 or younger on the closing date and have a bachelor’s degree in any subject. They must hold an equivalent regular post or have regular service of 5 years at Level 10, 7 years at Level 9 or 8 years at Level 8 (or equivalent). The role requires 5 years in establishment, administration, procurement, finance or vigilance, including at least 2 years in a listed field such as cybercrime, threat analysis, ICT or forensics. See Annexure I for eligible employers and the full list of fields.",
       "notice": "https://www.mha.gov.in/files/vacancies_documents/VacancyCircular_28122026.pdf"
@@ -62,10 +62,11 @@
       "type": "CERT-In/SCB/2026/1 · 133 posts · Direct recruitment",
       "status": "notice",
       "label": "Provisional results",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "requirement": "CERT-In has published provisional selection and reserve lists for CS, EC and DA. Applications are closed.",
       "notice": "https://www.cert-in.org.in/s2cMainServlet?pageid=VLNLISTRE",
-      "detail": "Pay Level 10 (₹56,100–1,77,500). Applicants needed a qualifying degree under section 3.2 and a valid GATE score from 2024, 2025 or 2026 in the relevant paper. No prior experience was required."
+      "detail": "Pay Level 10 (₹56,100–1,77,500). Applicants needed a qualifying degree under section 3.2 and a valid GATE score from 2024, 2025 or 2026 in the relevant paper. No prior experience was required.",
+      "location": "India or abroad"
     },
     {
       "id": "nic-scb-2026-1",
@@ -74,7 +75,7 @@
       "location": "India or abroad",
       "type": "NIC/SCB/2026/1 · 243 posts · Direct recruitment",
       "status": "closed",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "deadline": "2026-04-24",
       "closesAt": "2026-04-24T17:30:00+05:30",
       "requirement": "The application window has closed. NIC published shortlisting figures dated 22 Sep 2026. Later selection updates could not be verified.",
@@ -89,7 +90,7 @@
       "type": "CDACT/PET/02 · Experienced · Contract · 2 advertised posts",
       "status": "notice",
       "label": "Provisional results",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "requirement": "The 1 Oct 2026 provisional selection list covers CDACT/PET/02 under advertisement CDACT/RCT/01/2026. Applications are closed. Final offers depend on document verification.",
       "detail": "The role focused on application vulnerability assessment and penetration testing. Applicants needed a BE/BTech with 60% or equivalent CGPA in CS, IT, Electronics & Communication or Electrical & Electronics and at least 1 year of relevant post-qualification experience. Age limit 45 with applicable relaxations. The initial contract was for 3 years or until project completion, whichever came first. Extension depended on performance and project needs. Advertised consolidated pay was ₹37,500, with minimum annual CTC of ₹5,40,900.",
       "notice": "https://www.cdac.in/index.aspx?id=ca_SelectListWalkinTVMDELPATBGL2026"
@@ -102,10 +103,122 @@
       "type": "CDACT/PET/03 · Experienced · Contract · 2 advertised posts",
       "status": "notice",
       "label": "Provisional results",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "requirement": "The 1 Oct 2026 provisional selection list covers CDACT/PET/03 under advertisement CDACT/RCT/01/2026. Applications are closed. Final offers depend on document verification.",
       "detail": "The role focused on SIEM monitoring, threat analysis and incident handling. Applicants needed a BE/BTech with 60% or equivalent CGPA in CS, IT, Electronics & Communication or Electrical & Electronics and at least 1 year of relevant post-qualification experience. Age limit 45 with applicable relaxations. The initial contract was for 3 years or until project completion, whichever came first. Extension depended on performance and project needs. Advertised consolidated pay was ₹37,500, with minimum annual CTC of ₹5,40,900.",
       "notice": "https://www.cdac.in/index.aspx?id=ca_SelectListWalkinTVMDELPATBGL2026"
+    },
+    {
+      "id": "cdac-cae-rolling-hyd-sa-i",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Security Analyst I",
+      "location": "Hyderabad · Travel across India",
+      "type": "Temporary · 5 listed posts · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "8+ years after qualification in relevant work. One listed certification such as CEH, CISA, CISSP or OSCP is mandatory. Approximate annual CTC ₹18.45 lakh.",
+      "detail": "Full-time first-class BE/BTech or MCA, or relevant ME/MTech or PhD in the listed computing or electronics fields. Work covers application, API and source code reviews, network security and forensic readiness. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=job_CAE-SA-hyd",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-hyd-cyber-i",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Cyber Security, AI/ML, Blockchain & Telecom I",
+      "location": "Hyderabad",
+      "type": "Temporary · 4 listed posts · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "8–10 years of relevant experience after qualification. Approximate annual CTC up to ₹19.55 lakh.",
+      "detail": "Full-time BE, BTech, ME, MTech, MCA or PhD. Relevant areas include industrial systems, telecom, AI security, SIEM and endpoint monitoring. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=ca_cae_1",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-hyd-mobile-i",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Mobile Security I",
+      "location": "Hyderabad",
+      "type": "Temporary · 2 listed posts · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "8–10 years of relevant experience after qualification. Approximate annual CTC ₹18.45 lakh.",
+      "detail": "Full-time first-class BE/BTech in electronics, telecom, CSE, IT or equivalent, or ME/MTech in cybersecurity, CSE or IT. Work includes Android application and code analysis. The current scheme lists this role. The qualification and pay figures come from the indexed C-DAC profile, which could not be reopened. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=job_corp_CAE_2020",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-hyd-mobile-ii",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Mobile Security II",
+      "location": "Hyderabad",
+      "type": "Temporary · 1 listed post · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "11–13 years of relevant experience after qualification. Approximate annual CTC up to ₹24.54 lakh.",
+      "detail": "Full-time first-class BE/BTech in electronics, telecom, CSE, IT or equivalent, or ME/MTech in cybersecurity, CSE or IT. Work includes Android platform and kernel security. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=ca_cae_II",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-pune-css",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Cyber Security Specialist",
+      "location": "Pune",
+      "type": "Temporary · 2 listed posts · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "8+ years of relevant experience after qualification. Monthly pay depends on qualifications, expertise and role.",
+      "detail": "Preferred degrees include BE, BTech or MCA in computing, IT, electronics or electronics and telecom. The role includes security log analysis, incident investigation and vulnerability assessment. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=job_CAE-CSS",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-del-pune-esa-ii",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Enterprise Security Architect II",
+      "location": "Delhi or Pune",
+      "type": "Temporary · 1 listed post · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "11+ years of relevant experience after qualification in large-scale IT and application security architecture. Monthly pay depends on qualifications, expertise and role.",
+      "detail": "Preferred qualifications include a relevant BE/BTech, MCA or first-class postgraduate science or domain degree. CISA, CISSP or similar certification is desirable. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=job_CAE-ESA",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-chn-cyber-i",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Cyber Security I",
+      "location": "Chennai or elsewhere in India",
+      "type": "Temporary · 2 listed posts · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "8+ years of relevant experience after qualification. Monthly pay depends on qualifications, expertise and role.",
+      "detail": "Preferred qualifications include an engineering degree in electronics, communication or electrical disciplines, or a first-class postgraduate degree in science or electronics. The current scheme lists this role. Details come from the indexed C-DAC profile, which could not be reopened. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=job_corp_CAE_2020",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
+    },
+    {
+      "id": "cdac-cae-rolling-chn-cyber-ii",
+      "org": "C-DAC",
+      "title": "Adjunct Engineer – Cyber Security II",
+      "location": "Chennai or elsewhere in India",
+      "type": "Temporary · 2 listed posts · Initially up to 2 years",
+      "status": "notice",
+      "label": "Rolling · No fixed deadline",
+      "checked": "2027-01-02",
+      "requirement": "The profile lists 11–13 years of relevant experience after qualification in hardware security. Monthly pay depends on qualifications, expertise and role.",
+      "detail": "Full-time first-class BE/BTech in electronics, telecom, CSE, IT or equivalent, or ME/MTech in cybersecurity, CSE or IT. Maximum age 57 at application. Extensions depend on need, with a total limit of 3 years and service up to age 60. C-DAC may leave posts unfilled.",
+      "notice": "https://www.cdac.in/index.aspx?id=ca_CHN-CAE-02",
+      "apply": "https://www.cdac.in/index.aspx?id=cae_resume&position=C-DAC+Adjunct+Engineer"
     }
   ]
 }
